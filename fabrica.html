@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produção · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .board-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .board-tools .input-icon{flex:1;min-width:240px;max-width:380px}
+
+  .board{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:12px;margin-top:16px;overflow-x:auto;padding-bottom:8px;align-items:start}
+  .col-k{background:#ececec;border-radius:16px;padding:10px;min-height:420px;display:flex;flex-direction:column;gap:10px;transition:background .15s,box-shadow .15s}
+  .col-k.over{background:#fdeee5;box-shadow:inset 0 0 0 2px var(--mint)}
+  .col-h{display:flex;align-items:center;gap:8px;padding:4px 4px 6px}
+  .col-h svg.i{width:16px;height:16px;color:#646464}
+  .col-h b{font-size:13.5px;font-weight:600}
+  .col-h .n{margin-left:auto;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;color:#333}
+  .col-k[data-stage="producao"] .col-h svg.i{color:var(--mint)}
+  .col-k[data-stage="entregue"] .col-h svg.i{color:var(--success)}
+  .col-empty{flex:1;display:grid;place-items:center;text-align:center;color:#8a8a8a;font-size:12.5px;border:1.5px dashed #d4d4d4;border-radius:12px;padding:18px;min-height:90px}
+
+  .kcard{background:#fff;border-radius:14px;padding:12px;border:1px solid #e6e6e6;box-shadow:0 1px 2px rgba(0,0,0,.04);cursor:grab;display:flex;flex-direction:column;gap:10px;transition:box-shadow .15s,transform .15s}
+  .kcard:hover{box-shadow:0 8px 20px rgba(0,0,0,.08)}
+  .kcard.dragging{opacity:.45;transform:rotate(1.5deg)}
+  .kcard:active{cursor:grabbing}
+  .kc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .kc-top .mono{font-weight:700;font-size:13px;white-space:nowrap}
+  .kc-top .badge{white-space:nowrap}
+  .board-tools .input-icon input{width:100%;height:42px;border:1px solid #e6e6e6;border-radius:12px;background:#fff;font:13px Poppins,sans-serif;padding:0 12px 0 36px;outline:0}
+  .board-tools .input-icon input:focus{border-color:#000}
+  .col-h b{line-height:1.25}
+  .kc-client{font-weight:600;font-size:14px;line-height:1.3}
+  .kc-items{display:flex;flex-direction:column;gap:6px}
+  .kc-item{display:flex;align-items:center;gap:10px;font-size:12.5px;min-width:0}
+  .kc-item .th{width:38px;height:38px;border-radius:9px;border:1px solid #ececec;background:#fafafa;display:grid;place-items:center;flex:none;overflow:hidden;color:#8a8a8a}
+  .kc-item .th img{width:100%;height:100%;object-fit:contain}
+  .kc-item .th svg.i{width:16px;height:16px}
+  .kc-item span{min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .kc-item em{font-style:normal;font-weight:700;color:#333;margin-left:auto;flex:none}
+  .kc-serv{font-size:11.5px;color:#8a8a8a}
+  .kc-foot{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid #f1f1f1;font-size:11.5px;color:#646464}
+  .kc-foot .avatar.xs{width:24px;height:24px;font-size:10px}
+  .kc-foot .since{margin-left:auto;display:inline-flex;align-items:center;gap:4px}
+  .kc-foot .since svg.i{width:13px;height:13px}
+  .kc-move{display:flex;gap:6px}
+  .kc-move button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 8px;border-radius:9px;border:1px solid #e6e6e6;background:#fff;font:600 11.5px Poppins,sans-serif;color:#333;cursor:pointer}
+  .kc-move button:hover{border-color:var(--mint);color:var(--primary)}
+  .kc-move button svg.i{width:13px;height:13px}
+  .kc-move button[disabled]{visibility:hidden}
+
+  /* Gaveta de detalhes */
+  .drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:41;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+  .drawer.open{transform:none}.drawer-bg.open{opacity:1;pointer-events:auto}
+  .dr-head{padding:22px 24px 16px;border-bottom:1px solid #ececec;display:flex;align-items:flex-start;gap:12px}
+  .dr-head h2{font-size:19px;font-weight:700}
+  .dr-head p{color:var(--muted);font-size:13px;margin-top:2px}
+  .dr-close{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid #e6e6e6;background:#fff;display:grid;place-items:center;cursor:pointer}
+  .dr-body{padding:20px 24px;overflow:auto;display:flex;flex-direction:column;gap:22px}
+  .dr-body h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#8a8a8a;margin-bottom:10px}
+  .stage-pick{display:flex;flex-direction:column;gap:6px}
+  .stage-pick button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;border:1px solid #e6e6e6;background:#fff;font:500 13px Poppins,sans-serif;color:#333;cursor:pointer;text-align:left}
+  .stage-pick button svg.i{width:16px;height:16px;color:#8a8a8a}
+  .stage-pick button.done{color:#646464}
+  .stage-pick button.done svg.i{color:var(--success)}
+  .stage-pick button.cur{border-color:var(--mint);background:#fdeee5;color:#000;font-weight:600}
+  .stage-pick button.cur svg.i{color:var(--mint)}
+  .dr-items .kc-item{font-size:13px;padding:8px 0;border-bottom:1px solid #f1f1f1}
+  .dr-items .kc-item .th{width:52px;height:52px}
+  .dr-note{width:100%;min-height:84px;border:1px solid #e6e6e6;border-radius:12px;padding:10px 12px;font:13px Poppins,sans-serif;resize:vertical;outline:0}
+  .dr-note:focus{border-color:#000}
+  .dr-saved{font-size:12px;color:var(--success);margin-top:6px;min-height:16px}
+  .hist{display:flex;flex-direction:column;gap:10px;font-size:12.5px}
+  .hist div{display:flex;gap:10px;align-items:baseline}
+  .hist i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none;transform:translateY(-1px)}
+  .hist small{margin-left:auto;color:#8a8a8a;white-space:nowrap}
+  .dr-foot{margin-top:auto;padding:16px 24px;border-top:1px solid #ececec;display:flex;gap:10px}
+  .dr-foot .btn{flex:1}
+
+  body.perfil-fabrica .hide-fabrica{display:none!important}
+  .kc-due{display:flex}
+  .kc-foot .av-xs{width:22px;height:22px}
+  .dr-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dr-due{margin-top:6px}
+  .dr-owner{display:flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px;border:1px solid #e6e6e6;border-radius:12px;background:#f7f7f7;font-size:13px;line-height:1.3}
+  #drMat .fab-row{padding:9px 0}
+  .kcard .due{white-space:normal;line-height:1.3;max-width:100%}
+</style>
+</head>
+<body data-page="producao" data-sub="quadro" data-title="Fábrica">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Quadro de produção <span class="pill-count" id="totalCount">0</span></h1>
+        <p>Acompanhe a fabricação de cada venda/OS. Arraste o card para mudar a etapa.</p>
+      </div>
+    </div>
+
+    <div class="board-tools">
+      <div class="input-icon"><svg class="i" data-i="search"></svg><input id="q" placeholder="Buscar cliente, OS, produto ou responsável"></div>
+    </div>
+
+    <section class="board" id="board" aria-label="Quadro de produção"></section>
+  </main>
+</div>
+
+<div class="drawer-bg" id="drBg"></div>
+<aside class="drawer" id="drawer" aria-label="Detalhes da produção" aria-hidden="true">
+  <div class="dr-head">
+    <div><h2 id="drTitle">OS</h2><p id="drSub"></p></div>
+    <button class="dr-close" id="drClose" aria-label="Fechar"><svg class="i" data-i="x"></svg></button>
+  </div>
+  <div class="dr-body">
+    <div><h3>Etapa</h3><div class="stage-pick" id="drStages"></div></div>
+    <div class="dr-two">
+      <div><h3>Prazo de entrega</h3><input type="date" class="fab-input" id="drDue" style="width:100%"><div class="dr-due" id="drDueTag"></div></div>
+      <div><h3>Responsável (vendedor)</h3><div class="dr-owner" id="drOwner"></div></div>
+    </div>
+    <div><h3>Itens para produzir</h3><div class="dr-items" id="drItems"></div></div>
+    <div><h3>Materiais necessários</h3><div class="fab-list" id="drMat"></div></div>
+    <div><h3>Observação da produção</h3><textarea class="dr-note" id="drNote" placeholder="Ex.: aguardando peça, cor especial, prazo combinado..."></textarea><div class="dr-saved" id="drSaved"></div></div>
+    <div><h3>Histórico</h3><div class="hist" id="drHist"></div></div>
+  </div>
+  <div class="dr-foot hide-fabrica">
+    <a class="btn" id="drOpen" href="venda.html"><svg class="i" data-i="external"></svg>Abrir venda/OS</a>
+  </div>
+</aside>
+
+<script src="assets/orca.js"></script>
+<script src="assets/producao.js"></script>
+<script>
+(function(){
+  const { STAGES, ORDERS, load, save, move, stageOf, fmt } = Producao;
+  const S = load(); save(S); const st = S.orders;
+  const fab = document.body.classList.contains('perfil-fabrica');
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const initials = n => n.split(' ').filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
+  let query = '', openId = null;
+
+  function since(id){
+    const h = st[id].history; const t = h[h.length-1].at;
+    const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (m < 1) return 'agora';
+    if (m < 60) return m + ' min';
+    const hrs = Math.round(m / 60); if (hrs < 24) return hrs + ' h';
+    return Math.round(hrs / 24) + ' d';
+  }
+  const products = o => o.items.filter(i => i.kind === 'Produto');
+  const itemHTML = i => `<div class="kc-item"><div class="th">${i.photo ? `<img src="${i.photo}" alt="">` : '<svg class="i" data-i="box"></svg>'}</div><span>${esc(i.name)}</span><em>x${i.qty}</em></div>`;
+
+  function card(o){
+    const idx = STAGES.findIndex(s => s.id === st[o.id].stage);
+    const serv = o.items.length - products(o).length;
+    return `<article class="kcard" draggable="true" data-id="${o.id}" tabindex="0" aria-label="OS #${o.id}, ${esc(o.client)}">
+      <div class="kc-top"><span class="mono">OS #${o.id}</span></div>
+      <div class="kc-client">${esc(o.client)}</div>
+      <div class="kc-items">${products(o).map(itemHTML).join('')}${serv ? `<div class="kc-serv">+ ${serv} serviço${serv > 1 ? 's' : ''}</div>` : ''}</div>
+      <div class="kc-due"><span class="due ${Producao.dueStatus(st[o.id]).kind}"><svg class="i" data-i="calendar"></svg>${st[o.id].due ? Producao.fmtDate(st[o.id].due) + ' · ' : ''}${Producao.dueStatus(st[o.id]).label}</span></div>
+      <div class="kc-foot">${(m => m ? `<span class="av-xs" title="${esc(m.name)}">${initials(m.name)}</span><span>${esc(m.name.split(' ')[0])}</span>` : '<span class="av-xs empty" title="Sem responsável">?</span><span>Sem responsável</span>')(Producao.owner(o))}<span class="since" title="Tempo nesta etapa"><svg class="i" data-i="clock"></svg>${since(o.id)}</span></div>
+      <div class="kc-move">
+        <button data-mv="-1" ${idx === 0 ? 'disabled' : ''} aria-label="Voltar etapa"><svg class="i" data-i="arrowLeft"></svg>Voltar</button>
+        <button data-mv="1" ${idx === STAGES.length-1 ? 'disabled' : ''} aria-label="Avançar etapa">Avançar<svg class="i" data-i="arrowRight"></svg></button>
+      </div>
+    </article>`;
+  }
+
+  function matches(o){
+    if (!query) return true;
+        const t = (o.id + ' ' + o.client + ' ' + o.seller + ' ' + o.seller + ' ' + o.items.map(i => i.name).join(' ')).toLowerCase();
+    return t.includes(query);
+  }
+
+  function render(){
+    const list = ORDERS.filter(matches);
+    $('totalCount').textContent = list.length;
+    $('board').innerHTML = STAGES.map(s => {
+      const cs = list.filter(o => st[o.id].stage === s.id);
+      return `<div class="col-k" data-stage="${s.id}">
+        <div class="col-h"><svg class="i" data-i="${s.icon}"></svg><b>${s.label}</b><span class="n">${cs.length}</span></div>
+        ${cs.length ? cs.map(card).join('') : '<div class="col-empty">Nenhuma OS nesta etapa</div>'}
+      </div>`;
+    }).join('');
+    Orca.paintIcons($('board'));
+    if (openId) renderDrawer();
+  }
+
+  function setStage(id, stage){ if (move(S, id, stage)) render(); }
+
+  // Arrastar e soltar
+  let dragId = null;
+  $('board').addEventListener('dragstart', e => {
+    const c = e.target.closest('.kcard'); if (!c) return;
+    dragId = c.dataset.id; c.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId);
+  });
+  $('board').addEventListener('dragend', e => { e.target.closest('.kcard')?.classList.remove('dragging'); document.querySelectorAll('.col-k.over').forEach(c => c.classList.remove('over')); });
+  $('board').addEventListener('dragover', e => {
+    const col = e.target.closest('.col-k'); if (!col || !dragId) return;
+    e.preventDefault();
+    document.querySelectorAll('.col-k.over').forEach(c => c !== col && c.classList.remove('over'));
+    col.classList.add('over');
+  });
+  $('board').addEventListener('drop', e => {
+    const col = e.target.closest('.col-k'); if (!col || !dragId) return;
+    e.preventDefault(); const id = dragId; dragId = null; setStage(id, col.dataset.stage);
+  });
+
+  // Botões Voltar/Avançar e abrir detalhes
+  $('board').addEventListener('click', e => {
+    const c = e.target.closest('.kcard'); if (!c) return;
+    const mv = e.target.closest('button[data-mv]');
+    if (mv) {
+      const i = STAGES.findIndex(s => s.id === st[c.dataset.id].stage) + Number(mv.dataset.mv);
+      if (STAGES[i]) setStage(c.dataset.id, STAGES[i].id);
+      return;
+    }
+    openDrawer(c.dataset.id);
+  });
+  $('board').addEventListener('keydown', e => { const c = e.target.closest('.kcard'); if (c && e.key === 'Enter') openDrawer(c.dataset.id); });
+
+  // Gaveta
+  function openDrawer(id){ openId = id; renderDrawer(); $('drawer').classList.add('open'); $('drBg').classList.add('open'); $('drawer').setAttribute('aria-hidden','false'); $('drSaved').textContent = ''; }
+  function closeDrawer(){ openId = null; $('drawer').classList.remove('open'); $('drBg').classList.remove('open'); $('drawer').setAttribute('aria-hidden','true'); }
+  function renderDrawer(){
+    const o = ORDERS.find(x => x.id === openId), s = st[openId];
+    const cur = STAGES.findIndex(x => x.id === s.stage);
+    $('drTitle').textContent = 'OS #' + o.id + ' · ' + o.client;
+    $('drSub').textContent = 'Vendedor: ' + o.seller + ' · venda em ' + o.date;
+    $('drStages').innerHTML = STAGES.map((x, i) => `<button data-st="${x.id}" class="${i === cur ? 'cur' : i < cur ? 'done' : ''}"><svg class="i" data-i="${i < cur ? 'check' : x.icon}"></svg>${x.label}</button>`).join('');
+    $('drItems').innerHTML = o.items.map(i => itemHTML(i).replace('<em>', `<small class="cell-sub" style="margin-left:6px">${i.kind}</small><em>`)).join('');
+    if (document.activeElement !== $('drNote')) $('drNote').value = s.note || '';
+    $('drHist').innerHTML = s.history.slice().reverse().map(h => `<div><i></i><span>${stageOf(h.stage).label}</span><small>${fmt(h.at)}</small></div>`).join('');
+    $('drOpen').href = o.href;
+    if (document.activeElement !== $('drDue')) $('drDue').value = s.due || '';
+    const ds = Producao.dueStatus(s);
+    $('drDueTag').innerHTML = `<span class="due ${ds.kind}">${ds.label}</span>`;
+    $('drOwner').innerHTML = `<span class="av-xs">${initials(o.seller)}</span><span>${esc(o.seller)}</span>`;
+    const need = Producao.materialsFor(o);
+    const ids = Object.keys(need);
+    $('drMat').innerHTML = ids.length ? ids.map(id => { const m = S.materials.find(x => x.id === id); if (!m) return ''; const ok = m.stock >= need[id];
+      return `<div class="fab-row"><div class="grow"><b>${esc(m.name)}</b><small>Precisa de ${need[id]} ${m.unit} · estoque ${m.stock}</small></div><span class="badge ${ok ? 'green' : 'red'}">${ok ? 'Tem' : 'Falta ' + (need[id] - m.stock)}</span></div>`; }).join('')
+      : '<div class="fab-empty">Nenhum material cadastrado para estes produtos.</div>';
+    Orca.paintIcons($('drawer'));
+  }
+  $('drStages').addEventListener('click', e => { const b = e.target.closest('button[data-st]'); if (b) setStage(openId, b.dataset.st); });
+  let t;
+  $('drNote').addEventListener('input', e => { st[openId].note = e.target.value; clearTimeout(t); t = setTimeout(() => { save(S); $('drSaved').textContent = 'Observação salva'; }, 400); });
+  $('drDue').addEventListener('change', e => { Producao.set(S, openId, { due: e.target.value || null }); render(); });
+  $('drClose').addEventListener('click', closeDrawer);
+  $('drBg').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && openId) closeDrawer(); });
+
+  $('q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); render(); });
+  window.addEventListener('storage', e => { if (e.key === Producao.KEY) { const n = load(); Object.assign(S, n); Object.assign(st, n.orders); render(); } });
+  render();
+  const fromHash = location.hash.slice(1);
+  if (ORDERS.some(o => o.id === fromHash)) openDrawer(fromHash);
+  setInterval(render, 60000); // atualiza o "tempo na etapa"
+})();
+</script>
+</body>
+</html>

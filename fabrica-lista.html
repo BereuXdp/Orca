@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de produção · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .filters-f{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .filters-f .f{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#646464}
+  .filters-f .f.grow{flex:1;min-width:220px}
+  .filters-f .input-icon input{width:100%;padding-left:36px}
+  .prod-cell{display:flex;align-items:center;gap:10px;min-width:0}
+  .prod-cell .th{width:36px;height:36px;border-radius:9px;border:1px solid #ececec;background:#fafafa;display:grid;place-items:center;overflow:hidden;flex:none;color:#8a8a8a}
+  .prod-cell .th img{width:100%;height:100%;object-fit:contain}
+  .prod-cell span{white-space:normal;font-size:12.5px;line-height:1.35}
+  .lst td:nth-child(3){min-width:200px}
+  .lst td:nth-child(5) .owner-cell{white-space:normal}
+  .lst th,.lst td{padding-left:12px;padding-right:12px}
+  .stage-sel{height:34px;border:1px solid #e6e6e6;border-radius:10px;background:#fff;font:600 12.5px Poppins,sans-serif;padding:0 8px;cursor:pointer}
+  .owner-cell{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .lst td{vertical-align:middle}
+  .count-line{font-size:12.5px;color:#8a8a8a;margin-top:12px}
+</style>
+</head>
+<body data-page="producao" data-sub="lista" data-title="Fábrica">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Lista de produção <span class="pill-count" id="total">0</span></h1>
+        <p>Todas as OS em formato de tabela. Mude a etapa direto na lista.</p>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:20px">
+      <div class="filters-f">
+        <label class="f grow">Buscar<div class="input-icon"><svg class="i" data-i="search"></svg><input class="fab-input" id="q" placeholder="Cliente, OS ou produto"></div></label>
+        <label class="f">Etapa<select class="fab-input" id="fStage"><option value="">Todas</option></select></label>
+        <label class="f">Responsável<select class="fab-input" id="fOwner"><option value="">Todos</option></select></label>
+        <label class="f">Prazo<select class="fab-input" id="fDue"><option value="">Todos</option><option value="late">Atrasadas</option><option value="week">Próximos 7 dias</option><option value="none">Sem prazo</option></select></label>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <div class="table-wrap">
+        <table class="lst">
+          <thead><tr><th>OS</th><th>Cliente</th><th>Produtos</th><th>Etapa</th><th>Responsável</th><th>Prazo</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="count-line" id="countLine"></div>
+    </section>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+<script src="assets/producao.js"></script>
+<script>
+(function(){
+  const P = Producao, S = P.load(); P.save(S);
+  const $ = id => document.getElementById(id);
+  P.STAGES.forEach(st => $('fStage').insertAdjacentHTML('beforeend', `<option value="${st.id}">${st.label}</option>`));
+  P.SELLERS.forEach(n => $('fOwner').insertAdjacentHTML('beforeend', `<option value="${P.esc(n)}">${P.esc(n)}</option>`));
+
+  function pass(o){
+    const st = S.orders[o.id], q = $('q').value.trim().toLowerCase();
+    if (q && !(o.id + ' ' + o.client + ' ' + o.items.map(i => i.name).join(' ')).toLowerCase().includes(q)) return false;
+    if ($('fStage').value && st.stage !== $('fStage').value) return false;
+    const fo = $('fOwner').value;
+    if (fo && o.seller !== fo) return false;
+    const fd = $('fDue').value, ds = P.dueStatus(st);
+    if (fd === 'late' && ds.kind !== 'late') return false;
+    if (fd === 'week' && !(st.due && st.stage !== 'entregue' && P.daysTo(st.due) >= 0 && P.daysTo(st.due) <= 7)) return false;
+    if (fd === 'none' && st.due) return false;
+    return true;
+  }
+
+  function render(){
+    const list = P.ORDERS.filter(pass).sort((a, b) => (S.orders[a.id].due || '9') < (S.orders[b.id].due || '9') ? -1 : 1);
+    $('total').textContent = P.ORDERS.length;
+    $('countLine').textContent = list.length + ' de ' + P.ORDERS.length + ' OS';
+    $('rows').innerHTML = list.length ? list.map(o => {
+      const st = S.orders[o.id], m = P.owner(o), ds = P.dueStatus(st);
+      const prods = o.items.filter(i => i.kind === 'Produto');
+      return `<tr class="link-row" data-href="fabrica.html#${o.id}">
+        <td><span class="mono">#${o.id}</span><span class="cell-sub">Venda em ${o.date}</span></td>
+        <td>${P.esc(o.client)}</td>
+        <td>${prods.map(i => `<div class="prod-cell"><div class="th">${i.photo ? `<img src="${i.photo}" alt="">` : '<svg class="i" data-i="box"></svg>'}</div><span>${P.esc(i.name)} <b>x${i.qty}</b></span></div>`).join('') || '<span class="cell-sub">Só serviços</span>'}</td>
+        <td><select class="stage-sel" data-id="${o.id}" aria-label="Etapa da OS #${o.id}">${P.STAGES.map(x => `<option value="${x.id}"${x.id === st.stage ? ' selected' : ''}>${x.label}</option>`).join('')}</select></td>
+        <td><div class="owner-cell">${m ? `<span class="av-xs">${P.initials(m.name)}</span>${P.esc(m.name)}` : '<span class="av-xs empty">?</span><span class="cell-sub">Sem responsável</span>'}</div></td>
+        <td><b style="font-size:13px">${st.due ? P.fmtDate(st.due) : '—'}</b><div style="margin-top:4px"><span class="due ${ds.kind}">${ds.label}</span></div></td>
+        <td class="num-c"><a href="fabrica.html#${o.id}" class="open-btn">Abrir<svg class="i" data-i="arrowRight" style="width:14px;height:14px"></svg></a></td>
+      </tr>`;
+    }).join('') : '<tr><td colspan="7"><div class="fab-empty">Nenhuma OS com esses filtros.</div></td></tr>';
+    Orca.paintIcons($('rows'));
+  }
+
+  $('rows').addEventListener('change', e => { const sel = e.target.closest('.stage-sel'); if (sel) { P.move(S, sel.dataset.id, sel.value); render(); } });
+  // O clique na linha (tr.link-row[data-href]) é tratado pelo orca.js
+  ['q', 'fStage', 'fOwner', 'fDue'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : 'change', render));
+  render();
+})();
+</script>
+</body>
+</html>

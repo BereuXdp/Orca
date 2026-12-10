@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novo orçamento · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .grid.flow{grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr)}
+  .step-head{display:flex;align-items:center;gap:12px}
+  .card.dark .field label{color:rgba(255,255,255,.7)}
+  .card.dark .field input,.card.dark .field select,.card.dark .field textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
+  .card.dark .field input::placeholder,.card.dark .field textarea::placeholder{color:rgba(255,255,255,.45)}
+  .card.dark .field select option{color:#151515}
+  .card.dark .field input:focus,.card.dark .field select:focus,.card.dark .field textarea:focus{background:rgba(255,255,255,.12);border-color:#F16001}
+  .card.dark input[type=date]{color-scheme:dark}
+  .client-box{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);margin-bottom:18px}
+  .client-box small{display:block;font-size:11px;letter-spacing:.08em;font-weight:700;color:rgba(255,255,255,.55);margin-bottom:6px}
+  .client-box b{display:block;font-size:15px}
+  .client-box span{font-size:12.5px;color:rgba(255,255,255,.65)}
+  .items{display:flex;flex-direction:column;gap:10px}
+  .item-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 110px 34px;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid var(--glass-border)}
+  .item-row .qty{display:flex;align-items:center;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--hairline);overflow:hidden}
+  .item-row .qty button{width:30px;height:32px;border:0;background:none;display:grid;place-items:center;color:var(--muted)}
+  .item-row .qty span{flex:1;text-align:center;font-weight:700}
+  .item-row .tot{text-align:right;font-weight:700}
+  .item-row .rm{width:34px;height:34px;border-radius:10px;border:0;background:var(--danger-soft);color:var(--danger);display:grid;place-items:center}
+  .flow-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .flow-actions .btn-primary{grid-column:1/-1}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .item-row .thumb{overflow:hidden}
+  .item-row .thumb img{width:100%;height:100%;object-fit:contain}
+</style>
+</head>
+<body data-page="orcamentos" data-title="Orçamentos">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Fluxo guiado</div>
+        <h1>Novo orçamento</h1>
+        <p>Escolha o cliente, adicione itens e revise o total antes de salvar.</p>
+      </div>
+      <div class="actions">
+        <a href="orcamentos.html" class="btn"><svg class="i" data-i="arrowLeft"></svg>Voltar</a>
+      </div>
+    </div>
+
+    <div class="grid flow">
+      <div class="col">
+        <section class="card">
+          <div class="card-head"><div class="step-head"><span class="flow-num">1</span><div><h2>Escolha o cliente</h2><p>Busque pelo nome e selecione quem vai receber a proposta.</p></div></div></div>
+          <div class="form-grid">
+            <div class="field"><label class="sr">Buscar cliente</label><div class="input-icon"><svg class="i" data-i="search"></svg><input placeholder="Buscar cliente..."></div></div>
+            <div class="field"><label class="sr">Cliente</label><select id="cliente"><option>Gabriel Oliveira</option></select></div>
+            <div class="field full"><label>Vendedor responsável</label>
+              <select id="vendedor"><option>Usar vendedor do cliente</option><option>Daniel Roberto Marques de Melo</option><option>Tarcisio</option></select></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="step-head"><span class="flow-num">2</span><div><h2>Adicione itens</h2><p>Produto, serviço ou item manual no mesmo orçamento.</p></div></div>
+            <button class="btn btn-sm" id="manual"><svg class="i" data-i="plus"></svg>Item manual</button>
+          </div>
+          <div class="field" style="margin-bottom:14px"><div class="input-icon"><svg class="i" data-i="search"></svg><input placeholder="Buscar produto ou serviço para adicionar..."></div></div>
+          <div class="catalog">
+            <button class="cat-item" data-name='Monitor Gamer ASUS TUF 24.5", Full HD, 200HZ' data-price="1454.53" data-photo="assets/produto-monitor.webp">
+              <div class="chip sm t-blue"><svg class="i" data-i="monitor"></svg></div>
+              <div class="txt"><b>Monitor Gamer ASUS TUF 24.5", Full HD, 200HZ</b><small>Produto</small></div>
+              <div class="price">R$ 1.454,53</div>
+              <span class="add"><svg class="i" data-i="plus" style="width:16px;height:16px"></svg></span>
+            </button>
+            <button class="cat-item" data-name="SUPORTE TÉCNICO" data-price="250">
+              <div class="chip sm t-purple"><svg class="i" data-i="wrench"></svg></div>
+              <div class="txt"><b>SUPORTE TÉCNICO</b><small>Serviço</small></div>
+              <div class="price">R$ 250,00</div>
+              <span class="add"><svg class="i" data-i="plus" style="width:16px;height:16px"></svg></span>
+            </button>
+          </div>
+          <div class="divider"></div>
+          <div class="items" id="items"></div>
+          <div class="empty" id="empty">
+            <div class="chip t-purple"><svg class="i" data-i="plus"></svg></div>
+            <b>Nenhum item ainda</b>
+            <span>Busque no catálogo acima ou adicione um item manual.</span>
+          </div>
+        </section>
+
+      </div>
+
+      <aside class="col sticky">
+        <section class="card dark">
+          <div class="card-head"><div class="step-head"><span class="flow-num">3</span><div><h2>Revise e finalize</h2><p>Preview em tempo real antes de salvar.</p></div></div></div>
+
+          <div class="client-box">
+            <small>CLIENTE</small>
+            <b id="cliNome">Gabriel Oliveira</b>
+            <span id="cliVend">Vendedor herdado do cliente</span>
+          </div>
+
+          <div class="lines">
+            <div class="line"><span>Subtotal</span><b id="sub">R$ 0,00</b></div>
+            <div class="line minus"><span>Desconto</span><b id="desc">- R$ 0,00</b></div>
+            <div class="line total"><span>Total</span><b id="tot">R$ 0,00</b></div>
+          </div>
+
+          <div class="divider" style="background:rgba(255,255,255,.14)"></div>
+
+          <div class="two">
+            <div class="field"><label>Desconto</label><select id="dtype"><option value="NONE">Sem desconto</option><option value="VALUE">Valor</option><option value="PCT">Percentual</option></select></div>
+            <div class="field"><label>Valor</label><input id="dval" placeholder="0,00" disabled></div>
+          </div>
+          <div class="field" style="margin-top:12px"><label>Validade</label><input type="date" value="2026-12-17"></div>
+          <div class="field" style="margin-top:12px"><label>Observações</label><textarea placeholder="Condição de pagamento, prazo, escopo ou qualquer informação que evita dúvida."></textarea></div>
+
+          <div class="flow-actions">
+            <button class="btn btn-primary"><svg class="i" data-i="save"></svg>Salvar rascunho</button>
+            <button class="btn btn-glass-dark"><svg class="i" data-i="send"></svg>Enviar link</button>
+            <a href="orcamento-pdf.html" class="btn btn-glass-dark"><svg class="i" data-i="download"></svg>Baixar PDF</a>
+            <a href="orcamentos.html" class="btn btn-glass-dark" style="grid-column:1/-1">Cancelar</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+<script>
+  // Protótipo: adicionar itens do catálogo e recalcular totais
+  const brl = v => 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const parse = s => parseFloat(String(s).replace(/\./g,'').replace(',','.')) || 0;
+  const items = [];
+  const $ = id => document.getElementById(id);
+
+  function render() {
+    $('items').innerHTML = items.map((it, i) => `
+      <div class="item-row">
+        <div class="item-cell" style="min-width:0"><div class="thumb">${it.photo ? `<img src="${it.photo}" alt="">` : `<svg class="i" data-i="${it.icon}"></svg>`}</div><div style="min-width:0"><b>${it.name}</b><span class="cell-sub">${it.kind} · ${brl(it.price)} un.</span></div></div>
+        <div class="qty"><button data-a="dec" data-i-idx="${i}" aria-label="Diminuir"><svg class="i" data-i="minus" style="width:14px;height:14px"></svg></button><span>${it.qty}</span><button data-a="inc" data-i-idx="${i}" aria-label="Aumentar"><svg class="i" data-i="plus" style="width:14px;height:14px"></svg></button></div>
+        <div class="tot">${brl(it.price * it.qty)}</div>
+        <button class="rm" data-a="rm" data-i-idx="${i}" aria-label="Remover"><svg class="i" data-i="trash" style="width:15px;height:15px"></svg></button>
+      </div>`).join('');
+    $('empty').style.display = items.length ? 'none' : '';
+    Orca.paintIcons($('items'));
+    const sub = items.reduce((a, it) => a + it.price * it.qty, 0);
+    const t = $('dtype').value, v = parse($('dval').value);
+    let d = t === 'VALUE' ? v : t === 'PCT' ? sub * v / 100 : 0;
+    d = Math.min(d, sub);
+    $('sub').textContent = brl(sub);
+    $('desc').textContent = '- ' + brl(d);
+    $('tot').textContent = brl(sub - d);
+  }
+
+  document.querySelectorAll('.cat-item').forEach(b => b.addEventListener('click', () => {
+    const name = b.dataset.name, ex = items.find(x => x.name === name);
+    const isServ = b.querySelector('small').textContent === 'Serviço';
+    if (ex) ex.qty++; else items.push({name, price:+b.dataset.price, qty:1, kind: isServ ? 'Serviço' : 'Produto', icon: isServ ? 'wrench' : 'monitor', photo: b.dataset.photo || null});
+    render();
+  }));
+  $('manual').addEventListener('click', () => {
+    const name = prompt('Descrição do item manual');
+    if (!name) return;
+    const price = parse(prompt('Valor unitário (ex: 100,00)') || '0');
+    items.push({name, price, qty:1, kind:'Item manual', icon:'edit'});
+    render();
+  });
+  $('items').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const i = +b.dataset.iIdx, a = b.dataset.a;
+    if (a === 'inc') items[i].qty++;
+    if (a === 'dec') items[i].qty = Math.max(1, items[i].qty - 1);
+    if (a === 'rm') items.splice(i, 1);
+    render();
+  });
+  // Foto do produto que não carrega: o item fica sem imagem até escolherem uma
+  $('items').addEventListener('error', e => {
+    if (e.target.tagName !== 'IMG') return;
+    const it = items.find(x => x.photo && e.target.getAttribute('src') === x.photo);
+    if (it) { it.photo = null; render(); }
+  }, true);
+  $('dtype').addEventListener('change', () => { $('dval').disabled = $('dtype').value === 'NONE'; render(); });
+  $('dval').addEventListener('input', render);
+  $('vendedor').addEventListener('change', e => {
+    $('cliVend').textContent = e.target.selectedIndex === 0 ? 'Vendedor herdado do cliente' : 'Vendedor: ' + e.target.value;
+  });
+  render();
+</script>
+</body>
+</html>

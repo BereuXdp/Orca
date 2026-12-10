@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adicionar vendedor · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+</head>
+<body data-page="vendedores" data-title="Vendedores">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <a href="vendedores.html" class="back"><svg class="i" data-i="arrowLeft" style="width:16px;height:16px"></svg>Voltar</a>
+        <h1>Adicionar vendedor</h1>
+        <p>Use para cadastrar responsáveis por clientes e orçamentos.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card glow">
+        <div class="card-head"><div><h2><span class="chip sm t-purple"><svg class="i" data-i="user"></svg></span>Dados</h2></div></div>
+        <div class="form-grid">
+          <div class="field full"><label>Nome</label><input placeholder="Nome do vendedor"></div>
+          <div class="field"><label>E-mail</label><div class="input-icon"><svg class="i" data-i="mail"></svg><input type="email" placeholder="email@empresa.com"></div></div>
+          <div class="field"><label>Telefone</label><div class="input-icon"><svg class="i" data-i="phone"></svg><input placeholder="(11) 99999-9999"></div></div>
+          <div class="full"><label class="switch"><input type="checkbox" checked>Ativo <small>Recomendado</small></label></div>
+        </div>
+        <div class="divider"></div>
+        <div class="form-actions">
+          <a href="vendedores.html" class="btn">Cancelar</a>
+          <button class="btn btn-primary"><svg class="i" data-i="save"></svg>Salvar</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+</body>
+</html>

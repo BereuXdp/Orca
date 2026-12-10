@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard da fábrica · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .kpis.k4{margin-top:20px}
+  .kpi .sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .kpi.alert .val{color:var(--danger)}
+  /* Carga por etapa */
+  .load{display:flex;flex-direction:column;gap:14px}
+  .load-row{display:grid;grid-template-columns:170px 1fr 34px;align-items:center;gap:12px;font-size:13px}
+  .load-row .nm{display:flex;align-items:center;gap:8px;color:#333}
+  .load-row .nm svg.i{width:15px;height:15px;color:#8a8a8a}
+  .load-row .bar{height:10px;border-radius:999px;background:#f1f1f1;overflow:hidden}
+  .load-row .bar span{display:block;height:100%;border-radius:inherit;background:#A7A7A7}
+  .load-row[data-s="producao"] .bar span{background:#E85002}
+  .load-row[data-s="qualidade"] .bar span{background:#F6A26B}
+  .load-row[data-s="entregue"] .bar span{background:var(--success)}
+  .load-row b{text-align:right}
+  /* Estoque */
+  .stock-bar{width:90px;height:6px;border-radius:999px;background:#f1f1f1;overflow:hidden;flex:none}
+  .stock-bar span{display:block;height:100%;background:var(--danger)}
+  .act i{width:8px;height:8px;border-radius:50%;background:#E85002;flex:none}
+  .act small.t{margin-left:auto;white-space:nowrap;color:#8a8a8a;font-size:11.5px}
+  .who-n{min-width:28px;height:24px;padding:0 8px;border-radius:999px;background:#f1f1f1;font-size:12px;font-weight:700;display:grid;place-items:center}
+  .th{width:40px;height:40px;border-radius:10px;border:1px solid #ececec;background:#fafafa;display:grid;place-items:center;overflow:hidden;flex:none;color:#8a8a8a}
+  .th img{width:100%;height:100%;object-fit:contain}
+  .th svg.i{width:16px;height:16px}
+</style>
+</head>
+<body data-page="producao" data-sub="dashboard" data-title="Fábrica">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Dashboard da fábrica</h1>
+        <p id="today">Visão geral da produção.</p>
+      </div>
+      <div class="actions"><a href="fabrica.html" class="btn btn-primary"><svg class="i" data-i="kanban"></svg>Abrir quadro</a></div>
+    </div>
+
+    <section class="kpis k4" id="kpis"></section>
+
+    <div class="fab-grid">
+      <div class="col">
+        <section class="card">
+          <div class="card-head"><div><h2>Carga por etapa</h2><p>Quantas OS estão em cada etapa agora.</p></div><a href="fabrica.html" class="link">Ver quadro</a></div>
+          <div class="load" id="load"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><div><h2>Próximas entregas</h2><p>OS em aberto ordenadas pelo prazo.</p></div><a href="fabrica-agenda.html" class="link">Ver agenda</a></div>
+          <div class="fab-list" id="next"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><div><h2>Produtos a produzir</h2><p>Soma das OS que ainda não ficaram prontas.</p></div></div>
+          <div class="fab-list" id="toMake"></div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <div class="card-head"><div><h2>Estoque baixo</h2><p>Materiais no mínimo ou abaixo.</p></div><a href="fabrica-materiais.html" class="link">Materiais</a></div>
+          <div class="fab-list" id="low"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><div><h2>Por responsável</h2><p>OS em aberto de cada vendedor.</p></div><a href="fabrica-responsaveis.html" class="link">Ver todos</a></div>
+          <div class="fab-list" id="who"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><div><h2>Atividade recente</h2></div></div>
+          <div class="fab-list" id="act"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+<script src="assets/producao.js"></script>
+<script>
+(function(){
+  const P = Producao, s = P.load(); P.save(s);
+  const $ = id => document.getElementById(id);
+  const open = P.ORDERS.filter(o => s.orders[o.id].stage !== 'entregue');
+  const late = open.filter(o => P.dueStatus(s.orders[o.id]).kind === 'late');
+  const week = open.filter(o => { const st = s.orders[o.id]; return st.due && P.daysTo(st.due) >= 0 && P.daysTo(st.due) <= 7; });
+  const monthKey = P.todayISO().slice(0, 7);
+  const deliveredMonth = P.ORDERS.filter(o => { const h = s.orders[o.id].history.filter(x => x.stage === 'entregue').pop(); return s.orders[o.id].stage === 'entregue' && h && P.iso(new Date(h.at)).slice(0, 7) === monthKey; });
+  const low = P.lowStock(s);
+
+  $('today').textContent = 'Hoje, ' + new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' }) + '.';
+
+  const kpi = (icon, label, val, sub, cls) => `<div class="kpi compact ${cls || ''}"><div class="chip"><svg class="i" data-i="${icon}"></svg></div><div><div class="lbl">${label}</div><div class="val">${val}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>`;
+  $('kpis').innerHTML =
+    kpi('factory', 'Em produção', open.length, 'OS ainda não entregues', 'dark') +
+    kpi('alert', 'Atrasadas', late.length, late.length ? 'Precisam de atenção' : 'Nenhuma atrasada', late.length ? 'alert' : '') +
+    kpi('calendar', 'Entregas em 7 dias', week.length, 'Prazo até ' + P.fmtDate(P.iso(new Date(Date.now() + 7 * 864e5)))) +
+    kpi('truck', 'Entregues no mês', deliveredMonth.length, new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }));
+
+  // Carga por etapa
+  const max = Math.max(1, ...P.STAGES.map(st => P.ORDERS.filter(o => s.orders[o.id].stage === st.id).length));
+  $('load').innerHTML = P.STAGES.map(st => {
+    const n = P.ORDERS.filter(o => s.orders[o.id].stage === st.id).length;
+    return `<div class="load-row" data-s="${st.id}"><span class="nm"><svg class="i" data-i="${st.icon}"></svg>${st.label}</span><div class="bar"><span style="width:${n / max * 100}%"></span></div><b>${n}</b></div>`;
+  }).join('');
+
+  // Próximas entregas
+  const dueTag = st => { const d = P.dueStatus(st); return `<span class="due ${d.kind}"><svg class="i" data-i="calendar"></svg>${st.due ? P.fmtDate(st.due) + ' · ' : ''}${d.label}</span>`; };
+  const sorted = open.slice().sort((a, b) => (s.orders[a.id].due || '9') < (s.orders[b.id].due || '9') ? -1 : 1);
+  $('next').innerHTML = sorted.length ? sorted.map(o => {
+    const st = s.orders[o.id], m = P.owner(o);
+    return `<a class="fab-row" href="fabrica.html#${o.id}"><span class="${m ? 'av-xs' : 'av-xs empty'}" title="${m ? P.esc(m.name) : 'Sem responsável'}">${m ? P.initials(m.name) : '?'}</span>
+      <div class="grow"><b>OS #${o.id} · ${P.esc(o.client)}</b><small>${P.stageOf(st.stage).label}${' · ' + P.esc(m.name)}</small></div>${dueTag(st)}</a>`;
+  }).join('') : '<div class="fab-empty">Nenhuma OS em aberto.</div>';
+
+  // Produtos a produzir
+  const make = {};
+  P.ORDERS.filter(o => P.OPEN.includes(s.orders[o.id].stage)).forEach(o => o.items.filter(i => i.kind === 'Produto').forEach(i => {
+    make[i.name] = make[i.name] || { qty: 0, photo: i.photo, os: 0 }; make[i.name].qty += i.qty; make[i.name].os++;
+  }));
+  const mk = Object.entries(make);
+  $('toMake').innerHTML = mk.length ? mk.map(([name, v]) => `<div class="fab-row"><div class="th">${v.photo ? `<img src="${v.photo}" alt="">` : '<svg class="i" data-i="box"></svg>'}</div>
+    <div class="grow"><b>${P.esc(name)}</b><small>${v.os} OS</small></div><b style="font-size:16px">${v.qty} un</b></div>`).join('') : '<div class="fab-empty">Nada para produzir agora.</div>';
+
+  // Estoque baixo
+  const needs = P.openNeeds(s);
+  $('low').innerHTML = low.length ? low.map(m => `<div class="fab-row"><div class="grow"><b>${P.esc(m.name)}</b><small>${m.stock} ${m.unit} em estoque · mínimo ${m.min}${needs[m.id] ? ' · OS precisam de ' + needs[m.id] : ''}</small></div>
+    <div class="stock-bar"><span style="width:${Math.min(100, m.stock / Math.max(1, m.min) * 100)}%"></span></div></div>`).join('') : '<div class="fab-empty">Estoque em dia.</div>';
+
+  // Por responsável
+  const rows = P.SELLERS.map(name => ({ t: { name, role: 'Vendedor' }, n: open.filter(o => o.seller === name).length }));
+  const none = 0;
+  $('who').innerHTML = rows.map(r => `<div class="fab-row"><span class="av-xs">${P.initials(r.t.name)}</span><div class="grow"><b>${P.esc(r.t.name)}</b><small>${P.esc(r.t.role)}</small></div><span class="who-n">${r.n}</span></div>`).join('') +
+    (none ? `<div class="fab-row"><span class="av-xs empty">?</span><div class="grow"><b>Sem responsável</b><small>Atribua no quadro</small></div><span class="who-n">${none}</span></div>` : '') ||
+    '<div class="fab-empty">Nenhum vendedor com OS.</div>';
+
+  // Atividade recente
+  const acts = [];
+  P.ORDERS.forEach(o => s.orders[o.id].history.forEach(h => acts.push({ o, h })));
+  acts.sort((a, b) => b.h.at - a.h.at);
+  $('act').innerHTML = acts.slice(0, 6).map(a => `<div class="fab-row act"><i></i><div class="grow"><b>OS #${a.o.id} → ${P.stageOf(a.h.stage).label}</b><small>${P.esc(a.o.client)}</small></div><small class="t">${P.fmt(a.h.at)}</small></div>`).join('') || '<div class="fab-empty">Sem atividade.</div>';
+
+  Orca.paintIcons(document.querySelector('main'));
+})();
+</script>
+</body>
+</html>

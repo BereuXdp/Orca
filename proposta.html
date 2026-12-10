@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento #2 · SUPORTE+ · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .pub{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 20px 0}
+  .pub-nav{display:flex;align-items:center;gap:20px;padding:10px 12px 10px 16px;border-radius:18px}
+  .pub-nav .brand{padding:0}
+  .pub-nav .brand-mark{width:32px;height:32px;font-size:12px}
+  .pub-nav .brand-name{font-size:17px}
+  .pub-links{display:flex;gap:22px;margin:0 auto;color:#475467;font-weight:500;font-size:13.5px}
+  .pub-links a:hover{color:var(--primary)}
+  .pub-nav .actions .btn{padding:9px 14px}
+
+  .pub-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start;margin-top:20px}
+  .hero{padding:30px}
+  .company{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .company .logo{height:44px;padding:8px 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--hairline);display:flex;align-items:center}
+  .company .logo img{height:28px;display:block}
+  .company b{font-size:15px}
+  .for{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--hairline);font-size:13px;color:var(--muted)}
+  .for b{color:var(--fg)}
+  .hero h1{font-size:40px;line-height:1.08;letter-spacing:-.03em;margin-top:16px;max-width:620px}
+  .hero h1 em{font-style:normal;background:linear-gradient(135deg,#C24100,#E85002);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lead{color:var(--muted);font-size:15.5px;line-height:1.6;margin-top:14px;max-width:560px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+  .fact{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid var(--glass-border)}
+  .fact small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+  .fact b{display:block;font-size:14px;margin-top:2px}
+
+  .total-card{padding:26px}
+  .total-card .eyebrow{color:#D9C3AB}
+  .total-card .big{font-size:40px;font-weight:700;letter-spacing:-.03em;margin:4px 0 18px}
+  .total-card .lines{padding:16px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:18px}
+  .total-card .btn{width:100%;padding:13px 16px;font-size:14px}
+  .total-card .stack{display:flex;flex-direction:column;gap:10px}
+  .btn-wa{background:linear-gradient(135deg,#25d366,#128c4a);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(18,140,74,.3)}
+  .btn-wa:hover{background:linear-gradient(135deg,#22c55e,#0f7a40)}
+
+  .group{border-radius:18px;background:rgba(255,255,255,.45);border:1px solid var(--glass-border);overflow:hidden}
+  .group+.group{margin-top:14px}
+  .group-head{display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:700}
+  .group-head .pill-count{height:22px;min-width:22px;font-size:12px}
+  .group-head .sum{margin-left:auto;font-weight:700}
+  .prod{display:flex;align-items:center;gap:16px;padding:16px;border-top:1px solid var(--hairline)}
+  .prod .ph{width:72px;height:72px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--hairline);display:grid;place-items:center;color:var(--muted);overflow:hidden;flex:none}
+  .prod .ph img{width:100%;height:100%;object-fit:contain}
+  .prod .txt{flex:1;min-width:0}
+  .prod .txt b{display:block;font-size:14.5px;line-height:1.35}
+  .prod .txt small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+  .prod .tot{text-align:right;white-space:nowrap}
+  .prod .tot small{display:block;color:var(--muted);font-size:12px}
+  .prod .tot b{font-size:16px}
+
+  .approved{background:linear-gradient(150deg,rgba(227,246,238,.85),rgba(255,255,255,.55))}
+  .approved .chip{margin-bottom:14px}
+  .approved h3{font-size:17px}
+  .approved p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:6px 0 16px}
+  .side{display:flex;flex-direction:column;gap:20px}
+  .pay-note{display:flex;gap:12px;padding:16px;border-radius:16px;background:rgba(232,80,2,.07);border:1px solid rgba(232,80,2,.15);color:var(--primary-ink);font-size:13.5px;line-height:1.5}
+
+  .pub-foot{position:relative;z-index:1;max-width:1180px;margin:28px auto 0;padding:0 20px 24px}
+  .pub-foot .signature{text-align:center;color:var(--muted);font-size:13px;padding:6px 0 22px}
+  .pub-foot .bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:16px 20px;border-radius:18px;font-size:13px;color:var(--muted)}
+  .pub-foot .bar nav{display:flex;gap:18px;margin:0 auto}
+  .pub-foot .bar a:hover{color:var(--primary)}
+
+  @media (max-width:980px){
+    .pub-grid{grid-template-columns:1fr}
+    .pub-links{display:none}
+    .pub-nav .actions{margin-left:auto}
+    .side .sticky{position:static}
+    .hero{padding:22px}
+    .hero h1{font-size:30px}
+    .facts{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .pub{padding:12px 12px 0}
+    .pub-nav .actions .btn:not(.btn-primary){display:none}
+    .prod{flex-wrap:wrap}
+    .prod .tot{width:100%;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--hairline)}
+    .total-card .big{font-size:34px}
+  }
+  .m-bar{display:none}
+  @media (max-width:980px){
+    .m-bar{display:flex;align-items:center;gap:12px;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;padding:12px 12px 12px 18px;border-radius:18px;background:linear-gradient(150deg,rgba(26,26,26,.94),rgba(21,21,21,.96));color:#fff;box-shadow:0 16px 36px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+    .m-bar small{display:block;font-size:11px;color:rgba(255,255,255,.65)}
+    .m-bar b{font-size:19px;letter-spacing:-.02em}
+    .m-bar .btn{margin-left:auto;padding:11px 14px}
+    .pub-foot{padding-bottom:100px}
+  }
+</style>
+</head>
+<body>
+<div class="pub">
+  <header class="pub-nav glass">
+    <a href="#" class="brand"><div class="brand-mark">OM</div><div class="brand-name">Orça Mais</div></a>
+    <nav class="pub-links">
+      <a href="#">Problema</a><a href="#">Como funciona</a><a href="#">O que muda</a><a href="#">FAQ</a>
+    </nav>
+    <div class="actions">
+      <a href="#" class="btn">Entrar</a>
+      <a href="#" class="btn btn-primary">Começar</a>
+    </div>
+  </header>
+
+  <div class="pub-grid">
+    <div class="col">
+
+      <section class="card hero glow">
+        <div class="company">
+          <div class="logo"><img src="https://suportemais.com/logo_full.png?v=14c0d8" alt="SUPORTE+" onerror="this.replaceWith(document.createTextNode('SUPORTE+'))"></div>
+          <b>SUPORTE+</b>
+          <span class="badge green">Aprovado</span>
+        </div>
+        <div class="for"><svg class="i" data-i="user" style="width:15px;height:15px"></svg>Proposta preparada para <b>Gabriel Oliveira</b></div>
+        <h1>Orçamento <em>#2</em> pronto para aprovação</h1>
+        <p class="lead">Confira os itens, condições e formas de pagamento. Se estiver tudo certo, aprove por aqui e a equipe já recebe a confirmação.</p>
+        <div class="facts">
+          <div class="fact"><div class="chip sm t-amber"><svg class="i" data-i="calendar"></svg></div><div><small>Validade</small><b>17/12/2026</b></div></div>
+          <div class="fact"><div class="chip sm t-purple"><svg class="i" data-i="user"></svg></div><div><small>Responsável</small><b>Daniel Roberto Marques de Melo</b></div></div>
+          <div class="fact"><div class="chip sm t-blue"><svg class="i" data-i="layers"></svg></div><div><small>Itens</small><b>2 item(ns) no orçamento</b></div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><div><h2>O que está incluso</h2><p>Itens organizados para você revisar quantidade, valor unitário e total antes de decidir.</p></div></div>
+
+        <div class="group">
+          <div class="group-head"><div class="chip sm t-blue"><svg class="i" data-i="box"></svg></div>Produtos <span class="pill-count">1</span><span class="sum">R$ 1.454,53</span></div>
+          <div class="prod">
+            <div class="ph"><img src="assets/produto-monitor.webp" alt="Monitor Gamer ASUS TUF 24.5&quot;" onerror="this.parentNode.innerHTML='&lt;svg class=&quot;i&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;rect x=&quot;2&quot; y=&quot;3&quot; width=&quot;20&quot; height=&quot;14&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M8 21h8M12 17v4&quot;/&gt;&lt;/svg&gt;'"></div>
+            <div class="txt"><b>Monitor Gamer ASUS TUF 24.5", Full HD, 200HZ</b><small>Qtd 1 · R$ 1.454,53 unidade</small></div>
+            <div class="tot"><small>Total</small><b>R$ 1.454,53</b></div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head"><div class="chip sm t-purple"><svg class="i" data-i="wrench"></svg></div>Serviços <span class="pill-count">1</span><span class="sum">R$ 250,00</span></div>
+          <div class="prod">
+            <div class="ph" style="background:var(--primary-soft);color:var(--primary)"><svg class="i" data-i="wrench" style="width:26px;height:26px"></svg></div>
+            <div class="txt"><b>SUPORTE TÉCNICO</b><small>Qtd 1 · R$ 250,00 unidade</small></div>
+            <div class="tot"><small>Total</small><b>R$ 250,00</b></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-head"><div><h2><svg class="i" data-i="building" style="color:var(--primary)"></svg>Dados da empresa</h2></div></div>
+          <div class="kv one">
+            <div class="item"><small>Empresa</small><b>SUPORTE+</b></div>
+            <div class="item"><small>CNPJ/CPF</small><b>52975632000174</b></div>
+            <div class="item"><small>E-mail</small><b>atendimento@suportemais.com</b></div>
+          </div>
+        </section>
+
+        <section class="card" id="pagamento">
+          <div class="card-head"><div><h2><svg class="i" data-i="wallet" style="color:var(--primary)"></svg>Pagamento</h2><p>Use uma das opções abaixo para realizar o pagamento combinado com a equipe comercial.</p></div></div>
+          <div class="pay-note"><svg class="i" data-i="alert"></svg><span>A equipe comercial vai combinar a melhor forma de pagamento após a aprovação.</span></div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="side sticky">
+        <section class="card dark total-card" id="resumo">
+          <div class="eyebrow">Total do orçamento</div>
+          <div class="big">R$ 1.001,53</div>
+          <div class="lines">
+            <div class="line"><span>Subtotal</span><b>R$ 1.704,53</b></div>
+            <div class="line minus"><span>Desconto</span><b>- R$ 703,00</b></div>
+          </div>
+          <div class="stack">
+            <a href="orcamento-pdf.html" class="btn btn-primary"><svg class="i" data-i="download"></svg>Baixar PDF</a>
+            <a href="https://wa.me/5585996743000?text=Ol%C3%A1!%20Estou%20vendo%20o%20or%C3%A7amento%20%232%20e%20gostaria%20de%20falar%20sobre%20ele." class="btn btn-wa" target="_blank" rel="noopener"><svg class="i" data-i="whatsapp"></svg>Falar no WhatsApp</a>
+          </div>
+        </section>
+
+        <section class="card approved">
+          <div class="chip t-green"><svg class="i" data-i="check"></svg></div>
+          <h3>Orçamento aprovado</h3>
+          <p>A equipe já recebeu a confirmação. As opções de pagamento estão liberadas nesta página.</p>
+          <a href="#pagamento" class="btn btn-success btn-block">Ver pagamento<svg class="i" data-i="arrowDown"></svg></a>
+        </section>
+
+        <section class="card">
+          <div class="card-head" style="margin-bottom:14px"><div><h2>Resumo</h2></div></div>
+          <div class="lines">
+            <div class="line"><span>Cliente</span><b>Gabriel Oliveira</b></div>
+            <div class="line"><span>Documento</span><b>63095153309</b></div>
+            <div class="line"><span>Status</span><span class="badge green">Aprovado</span></div>
+            <div class="line total"><span>Total</span><b>R$ 1.001,53</b></div>
+          </div>
+          <div class="divider"></div>
+          <div class="stack" style="display:flex;flex-direction:column;gap:10px">
+            <a href="https://wa.me/5585996743000?text=Ol%C3%A1!%20Estou%20vendo%20o%20or%C3%A7amento%20%232%20e%20gostaria%20de%20falar%20sobre%20ele." class="btn btn-block" target="_blank" rel="noopener"><svg class="i" data-i="whatsapp" style="color:#128c4a"></svg>Tirar dúvida no WhatsApp</a>
+            <a href="orcamento-pdf.html" class="btn btn-block"><svg class="i" data-i="download"></svg>Baixar PDF</a>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="pub-foot">
+  <div class="signature"><b>SUPORTE+</b> · atendimento@suportemais.com</div>
+  <div class="bar glass">
+    <span>© 2026 Orça Mais</span>
+    <nav><a href="#">Problema</a><a href="#">Como funciona</a><a href="#">O que muda</a><a href="#">FAQ</a></nav>
+    <span>Orçamentos com link e PDF</span>
+  </div>
+</footer>
+
+<div class="m-bar">
+  <div><small>Total do orçamento</small><b>R$ 1.001,53</b></div>
+  <a href="#resumo" class="btn btn-primary">Ver resumo</a>
+</div>
+
+<script src="assets/orca.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento #2 · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .grid.detail{grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr)}
+  .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);margin-top:6px}
+  .meta b{color:var(--fg);font-weight:600}
+  .items-table td:first-child{white-space:normal;width:100%}
+  .items-table .item-cell{min-width:0}
+  .group-total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.5);font-size:13px}
+  .group-total span{color:var(--muted)}
+  .send-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.5);border:1px solid var(--glass-border)}
+  .send-row .txt{flex:1}
+  .send-row b{display:block;font-weight:600}
+  .send-row small{color:var(--muted);font-size:12px}
+  .os-box{display:flex;align-items:center;gap:14px}
+  .os-box .txt{flex:1}
+  .os-box b{display:block;font-size:15px}
+  .os-box small{color:var(--muted);font-size:12.5px}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn-row .btn{flex:1}
+  .next{margin-top:16px;padding:14px;border-radius:14px;background:rgba(232,80,2,.07);border:1px solid rgba(232,80,2,.15)}
+  .next b{display:flex;align-items:center;gap:8px;color:var(--primary-ink);font-size:13.5px}
+  .next p{color:var(--muted);font-size:12.5px;margin-top:6px;line-height:1.5}
+  .stack{display:flex;flex-direction:column;gap:12px}
+</style>
+</head>
+<body data-page="orcamentos" data-title="Orçamentos">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <a href="orcamentos.html" class="back"><svg class="i" data-i="arrowLeft" style="width:16px;height:16px"></svg>Orçamentos</a>
+        <h1>Orçamento #2 <span class="badge purple">Aprovado</span></h1>
+        <div class="meta"><b>Gabriel Oliveira</b><span>·</span><span>Vendedor: <b>Daniel Roberto Marques de Melo</b></span></div>
+      </div>
+      <div class="actions">
+        <a href="orcamento-pdf.html" class="btn btn-primary"><svg class="i" data-i="download"></svg>Baixar PDF</a>
+        <button class="btn"><svg class="i" data-i="whatsapp"></svg>WhatsApp</button>
+        <button class="btn"><svg class="i" data-i="mail"></svg>E-mail</button>
+        <button class="btn"><svg class="i" data-i="duplicate"></svg>Duplicar</button>
+      </div>
+    </div>
+
+    <div class="stepper glass">
+      <div class="step done"><span class="n">1</span>Rascunho</div><div class="step-line done"></div>
+      <div class="step done"><span class="n">2</span>Enviado</div><div class="step-line done"></div>
+      <div class="step done"><span class="n">3</span>Visualizado</div><div class="step-line done"></div>
+      <div class="step done current"><span class="n">4</span>Aprovado</div>
+    </div>
+
+    <div class="grid detail">
+      <div class="col">
+        <section class="card">
+          <div class="card-head"><div><h2>Itens</h2></div></div>
+
+          <div class="section-title"><div class="chip sm t-blue"><svg class="i" data-i="box"></svg></div>Produtos <span class="pill-count">1</span></div>
+          <div class="table-wrap">
+            <table class="items-table">
+              <thead><tr><th>Item</th><th class="num-c">Qtd</th><th class="num-c">Unit.</th><th class="num-c">Total</th></tr></thead>
+              <tbody>
+                <tr><td><div class="item-cell"><div class="thumb"><svg class="i" data-i="monitor"></svg></div><b>Monitor Gamer ASUS TUF 24.5", Full HD, 200HZ</b></div></td><td class="num-c">1</td><td class="num-c">R$ 1.454,53</td><td class="num-c"><b>R$ 1.454,53</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="section-title"><div class="chip sm t-purple"><svg class="i" data-i="wrench"></svg></div>Serviços <span class="pill-count">1</span></div>
+          <div class="table-wrap">
+            <table class="items-table">
+              <thead><tr><th>Item</th><th class="num-c">Qtd</th><th class="num-c">Unit.</th><th class="num-c">Total</th></tr></thead>
+              <tbody>
+                <tr><td><div class="item-cell"><div class="thumb"><svg class="i" data-i="wrench"></svg></div><b>SUPORTE TÉCNICO</b></div></td><td class="num-c">1</td><td class="num-c">R$ 250,00</td><td class="num-c"><b>R$ 250,00</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="col">
+          <section class="card">
+            <div class="card-head"><div><h2>Histórico</h2></div></div>
+            <div class="timeline">
+              <div class="tl t-green"><span class="pt"><svg class="i" data-i="check"></svg></span><div class="body"><span class="badge green">Convertido</span><small>Convertido em venda/OS #2</small></div><time>10/12/2026, 19:48:43</time></div>
+              <div class="tl t-purple"><span class="pt"><svg class="i" data-i="check"></svg></span><div class="body"><span class="badge purple">Aprovado</span><small>Convertido em venda/OS após aprovação do cliente</small></div><time>10/12/2026, 19:48:43</time></div>
+              <div class="tl t-purple"><span class="pt"><svg class="i" data-i="check"></svg></span><div class="body"><span class="badge purple">Aprovado</span><small>aprovado</small></div><time>10/12/2026, 19:48:43</time></div>
+              <div class="tl t-amber"><span class="pt"><svg class="i" data-i="eye"></svg></span><div class="body"><span class="badge amber">Visualizado</span><small>Visualizado pelo cliente</small></div><time>10/12/2026, 19:48:24</time></div>
+              <div class="tl t-blue"><span class="pt"><svg class="i" data-i="send"></svg></span><div class="body"><span class="badge blue">Enviado</span><small>Enviado via WhatsApp</small></div><time>10/12/2026, 19:48:03</time></div>
+              <div class="tl t-gray"><span class="pt"><svg class="i" data-i="edit"></svg></span><div class="body"><span class="badge gray">Rascunho</span><small>Criado</small></div><time>10/12/2026, 19:47:53</time></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><h2>Envios</h2></div></div>
+            <div class="send-row">
+              <div class="chip sm t-green"><svg class="i" data-i="whatsapp"></svg></div>
+              <div class="txt"><b>WhatsApp</b><small>5585996472283</small></div>
+              <small class="muted">10/12/2026, 19:48:03</small>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <aside class="col">
+        <section class="card dark">
+          <div class="card-head"><div><h2>Totais</h2></div></div>
+          <div class="lines">
+            <div class="line"><span>Subtotal</span><b>R$ 1.704,53</b></div>
+            <div class="line minus"><span>Desconto</span><b>- R$ 703,00</b></div>
+            <div class="line total"><span>Total</span><b>R$ 1.001,53</b></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><div><h2>Venda/OS</h2></div></div>
+          <div class="os-box">
+            <div class="chip t-green"><svg class="i" data-i="cart"></svg></div>
+            <div class="txt"><b>Venda/OS #2</b><small>Status: <span class="badge amber">Em aberto</span></small></div>
+          </div>
+          <a href="venda.html" class="btn btn-block" style="margin-top:14px">Abrir venda/OS<svg class="i" data-i="arrowRight"></svg></a>
+        </section>
+
+        <section class="card glow">
+          <div class="card-head"><div><h2><svg class="i" data-i="link"></svg>Link público</h2></div><a href="proposta.html" class="link">Abrir</a></div>
+          <label class="label">Link para o cliente</label>
+          <div class="copy-field"><span id="pub">https://orca.devmais.com/orcamento/S8i_VuCWYxCa1oRNA8yGi-JuYmnFj3HU</span></div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="copy"><svg class="i" data-i="copy"></svg>Copiar</button>
+            <a href="proposta.html" class="btn btn-sm"><svg class="i" data-i="external"></svg>Abrir</a>
+            <button class="btn btn-sm"><svg class="i" data-i="refresh"></svg>Regenerar</button>
+          </div>
+          <div class="next">
+            <b><svg class="i" data-i="sparkle" style="width:16px;height:16px"></svg>Próximo passo</b>
+            <p>Envie o orçamento ao cliente por WhatsApp ou e-mail. O link público será usado para aprovar/recusar.</p>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-success"><svg class="i" data-i="whatsapp"></svg>WhatsApp</button>
+              <button class="btn btn-sm"><svg class="i" data-i="mail"></svg>E-mail</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><div><h2>Status</h2></div></div>
+          <div class="stack">
+            <div class="field"><select><option>Rascunho</option><option>Enviado</option><option>Visualizado</option><option selected>Aprovado</option><option>Recusado</option><option>Expirado</option></select></div>
+            <div class="field"><input placeholder="Observação (opcional)"></div>
+            <button class="btn btn-primary">Atualizar status</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="os-box">
+            <div class="chip t-red"><svg class="i" data-i="file"></svg></div>
+            <div class="txt"><b>PDF</b></div>
+            <button class="btn btn-sm"><svg class="i" data-i="copy"></svg>Copiar</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+<script>
+  document.getElementById('copy').addEventListener('click', e => {
+    navigator.clipboard?.writeText(document.getElementById('pub').textContent);
+    const b = e.currentTarget, h = b.innerHTML;
+    b.textContent = 'Copiado!'; setTimeout(() => { b.innerHTML = h; }, 1400);
+  });
+</script>
+</body>
+</html>

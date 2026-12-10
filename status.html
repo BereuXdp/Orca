@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status geral · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0b0b;--card:#151515;--line:#262626;--fg:#f9f9f9;--muted:#8f8f8f;--orange:#E85002;--orange2:#F16001;--red:#ef4444;--green:#22c55e;--amber:#f59e0b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--fg);font-family:Poppins,system-ui,sans-serif;overflow:hidden;font-size:clamp(12px,.9vw,22px)}
+  a{color:inherit;text-decoration:none}
+  .tv{height:100vh;display:grid;grid-template-rows:auto auto 1fr auto;gap:1.6vh;padding:2.4vh 2vw}
+
+  /* Topo */
+  .head{display:flex;align-items:center;gap:2vw}
+  .logo{font-size:2.1em;font-weight:800;letter-spacing:-.02em}
+  .logo i{color:var(--orange);font-style:normal}
+  .live{display:flex;align-items:center;gap:.6em;padding:.45em 1em;border-radius:999px;background:rgba(34,197,94,.12);color:var(--green);font-weight:600;font-size:.95em}
+  .live b{width:.6em;height:.6em;border-radius:50%;background:var(--green);position:relative}
+  .live b::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 1.8s ease-out infinite}
+  .live.alert{background:rgba(239,68,68,.14);color:var(--red)}.live.alert b{background:var(--red)}
+  @keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+  .upd{color:var(--muted);font-size:.9em}
+  .clock{margin-left:auto;text-align:right}
+  .clock b{display:block;font-size:2.6em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+  .clock small{color:var(--muted);font-size:.95em;text-transform:capitalize}
+  .fs{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:.7em;padding:.55em .9em;font:inherit;font-size:.85em;cursor:pointer}
+  .fs:hover{color:var(--fg);border-color:#444}
+  .back{color:var(--muted);font-size:.85em}
+  .back:hover{color:var(--fg)}
+
+  /* KPIs */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:1.1em;padding:1.1em 1.2em}
+  .kpi small{display:block;color:var(--muted);font-size:.9em}
+  .kpi b{display:block;font-size:2.6em;font-weight:700;line-height:1.15;margin-top:.15em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi b.money{font-size:2em;margin-top:.45em}
+  .kpi.hot{background:var(--orange);border-color:var(--orange)}.kpi.hot small{color:rgba(255,255,255,.85)}
+  .kpi.bad b{color:var(--red)}
+  .kpi.good b{color:var(--green)}
+
+  /* Corpo */
+  .body{display:grid;grid-template-columns:3.2fr 1fr;gap:1vw;min-height:0}
+  .col{display:flex;flex-direction:column;gap:1vw;min-height:0}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:1.1em;padding:1.1em 1.2em;min-height:0;display:flex;flex-direction:column}
+  .panel h2{display:flex;align-items:center;gap:.6em;font-size:1.05em;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.9em}
+  .panel h2 em{font-style:normal;margin-left:auto;background:#222;color:var(--fg);border-radius:999px;padding:.1em .7em;letter-spacing:0}
+  .grow{flex:1}
+
+  /* Quadro de produção */
+  .board{display:grid;grid-template-columns:repeat(6,1fr);gap:.8vw;flex:1;min-height:0}
+  .lane{background:#101010;border:1px solid var(--line);border-radius:.9em;padding:.8em;display:flex;flex-direction:column;gap:.6em;min-height:0;overflow:hidden}
+  .lane-h{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:.95em}
+  .lane-h span{min-width:1.8em;height:1.8em;border-radius:999px;background:#222;display:grid;place-items:center;font-size:.9em}
+  .lane.on .lane-h span{background:var(--orange);color:#fff}
+  .lane[data-s="producao"]{border-color:rgba(232,80,2,.55);background:linear-gradient(180deg,rgba(232,80,2,.10),#101010 40%)}
+  .os{background:#1b1b1b;border:1px solid #2a2a2a;border-radius:.8em;padding:.75em .8em;display:flex;flex-direction:column;gap:.45em;animation:in .5s ease}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .os.flash{animation:flash 2.4s ease}
+  @keyframes flash{0%,30%{box-shadow:0 0 0 3px var(--orange)}100%{box-shadow:0 0 0 0 transparent}}
+  .os-top{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+  .os-top b{font-size:1.15em}
+  .os .cl{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .os .pr{display:flex;align-items:center;gap:.5em;color:#cfcfcf;font-size:.85em}
+  .os .pr img,.os .pr .ph{width:2.2em;height:2.2em;border-radius:.5em;object-fit:cover;background:#fff;flex:none}
+  .os .pr span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .os .ft{display:flex;align-items:center;justify-content:space-between;gap:.5em;font-size:.82em;color:var(--muted)}
+  .av{width:1.9em;height:1.9em;border-radius:50%;background:#000;border:1px solid #333;color:var(--orange);display:inline-grid;place-items:center;font-weight:700;font-size:.85em;flex:none}
+  .who{display:flex;align-items:center;gap:.45em;min-width:0}
+  .who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .due{border-radius:999px;padding:.15em .65em;font-size:.82em;font-weight:600;white-space:nowrap;background:#262626;color:#cfcfcf}
+  .due.late{background:rgba(239,68,68,.18);color:#ff8080}
+  .due.today{background:rgba(232,80,2,.22);color:#ff9a5c}
+  .due.soon{background:rgba(245,158,11,.16);color:#fbbf24}
+  .due.done{background:rgba(34,197,94,.15);color:#4ade80}
+  .os.warn{border-color:var(--red);background:linear-gradient(180deg,rgba(239,68,68,.16),#1b1b1b 70%);box-shadow:0 0 0 1px var(--red),0 0 22px rgba(239,68,68,.25)}
+  .os.today{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+  .os.warn .os-top b{color:#ff8080}
+  .flags{display:flex;flex-direction:column;gap:.3em}
+  .flag{display:flex;align-items:center;gap:.45em;font-size:.8em;font-weight:600;line-height:1.25;padding:.35em .55em;border-radius:.5em;background:rgba(239,68,68,.16);color:#ff8f8f}
+  .flag.o{background:rgba(232,80,2,.18);color:#ff9a5c}
+  .flag.y{background:rgba(245,158,11,.14);color:#fbbf24}
+  .flag::before{content:"!";width:1.3em;height:1.3em;border-radius:50%;background:currentColor;color:#151515;display:grid;place-items:center;font-weight:800;font-size:.85em;flex:none}
+  .warn-pulse{animation:warnPulse 2s ease-in-out infinite}
+  @keyframes warnPulse{50%{box-shadow:0 0 0 1px var(--red),0 0 34px rgba(239,68,68,.45)}}
+  .empty{color:#555;font-size:.85em;text-align:center;margin:auto 0}
+
+  /* Listas laterais */
+  .alerts,.feed{display:flex;flex-direction:column;gap:.55em;overflow:hidden}
+  .al{display:flex;align-items:center;gap:.8em;padding:.7em .8em;border-radius:.8em;background:#1b1b1b;border-left:.3em solid var(--amber)}
+  .al.red{border-left-color:var(--red);background:rgba(239,68,68,.08)}
+  .al.orange{border-left-color:var(--orange)}
+  .al b{display:block;font-size:1em}
+  .al small{display:block;color:var(--muted);font-size:.85em}
+  .ok{display:flex;align-items:center;gap:.6em;color:var(--green);font-weight:600;padding:.6em 0}
+  .ev{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7em;padding:.5em 0;border-bottom:1px solid #1f1f1f}
+  .ev:last-child{border-bottom:0}
+  .ev i{width:.6em;height:.6em;border-radius:50%;background:var(--orange)}
+  .ev b{display:block;font-weight:600;font-size:.95em}
+  .ev small{display:block;color:var(--muted);font-size:.82em}
+  .ev .t{color:var(--muted);font-size:.82em;white-space:nowrap}
+
+  /* Rodapé (faixa de entregas) */
+  .foot{display:flex;align-items:center;gap:1.2em;background:var(--card);border:1px solid var(--line);border-radius:1.1em;padding:.8em 1.2em;overflow:hidden;white-space:nowrap}
+  .foot > b{color:var(--orange);text-transform:uppercase;letter-spacing:.08em;font-size:.9em;flex:none}
+  .ticker{display:flex;gap:2.4em;overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+  .ticker .track{display:flex;gap:2.4em;animation:tick 40s linear infinite;padding-left:2em}
+  .ticker span{color:#d6d6d6}.ticker span em{font-style:normal;color:var(--muted)}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.warn-pulse,.ticker .track,.live b::after,.os,.os.flash{animation:none}}
+  body.kiosk .fs,body.kiosk .back{display:none}
+
+  /* Cards compactos */
+  .kpi{padding:.75em 1em}
+  .kpi b{font-size:2.1em;margin-top:.05em}
+  .lane{padding:.6em;gap:.45em}
+  .os{padding:.55em .6em;gap:.3em;border-radius:.65em}
+  .os-top b{font-size:1em}
+  .os .cl{font-size:.9em}
+  .os .pr{font-size:.78em;gap:.4em}
+  .os .pr img,.os .pr .ph{width:1.7em;height:1.7em;border-radius:.4em}
+  .os .pr span{-webkit-line-clamp:1}
+  .flags{flex-direction:row;flex-wrap:wrap;gap:.25em}
+  .flag{font-size:.72em;padding:.2em .5em;border-radius:999px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:block}
+  .flag::before{display:none}
+  .os .ft{font-size:.75em}
+  .av{width:1.6em;height:1.6em}
+</style>
+</head>
+<body>
+<div class="tv">
+  <header class="head">
+    <div class="logo">Orça Mais<i>.</i></div>
+    <div class="live" id="live"><b></b><span id="liveTx">Ao vivo</span></div>
+    <span class="upd" id="upd"></span>
+    <div class="clock"><b id="clock">--:--</b><small id="date"></small></div>
+    <button class="fs" id="fsBtn" title="Tela cheia (F)">⛶ Tela cheia</button>
+    <a class="back" href="dashboard.html" id="back">Sair</a>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="body">
+    <div class="panel">
+      <h2>Produção agora <em id="openCount">0</em></h2>
+      <div class="board" id="board"></div>
+    </div>
+    <div class="col">
+      <div class="panel grow"><h2>Acontecendo agora</h2><div class="feed" id="feed"></div></div>
+    </div>
+  </section>
+
+  <footer class="foot"><b>Próximas entregas</b><div class="ticker"><div class="track" id="ticker"></div></div></footer>
+</div>
+
+<script src="assets/producao.js"></script>
+<script>
+(function(){
+  const P = Producao, $ = id => document.getElementById(id), esc = P.esc;
+  const params = new URLSearchParams(location.search);
+  if (params.has('kiosk')) document.body.classList.add('kiosk');
+
+  let lastStages = {}, lastUpdate = Date.now();
+  const ago = ts => { const s = Math.round((Date.now() - ts) / 1000); if (s < 10) return 'agora'; if (s < 60) return 'há ' + s + ' s'; const m = Math.round(s / 60); if (m < 60) return 'há ' + m + ' min'; const h = Math.round(m / 60); if (h < 24) return 'há ' + h + ' h'; return 'há ' + Math.round(h / 24) + ' d'; };
+
+  function tickClock(){
+    const d = new Date();
+    $('clock').textContent = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    $('date').textContent = d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
+    $('upd').textContent = 'Atualizado ' + ago(lastUpdate);
+  }
+
+  function render(){
+    const S = P.load();
+    lastUpdate = Date.now();
+    const st = o => S.orders[o.id];
+    const open = P.ORDERS.filter(o => st(o).stage !== 'entregue');
+    const late = P.ORDERS.filter(o => P.dueStatus(st(o)).kind === 'late');
+    const week = P.ORDERS.filter(o => { const d = P.dueStatus(st(o)); return ['today', 'soon'].includes(d.kind) || (d.kind === 'ok' && d.days <= 7); });
+    const inProd = P.ORDERS.filter(o => st(o).stage === 'producao');
+    const ready = P.ORDERS.filter(o => st(o).stage === 'pronto');
+
+    // KPIs
+    const k = (label, val, cls, money) => `<div class="kpi ${cls || ''}"><small>${label}</small><b class="${money ? 'money' : ''}">${val}</b></div>`;
+    $('kpis').innerHTML =
+      k('Em produção', inProd.length, 'hot') +
+      k('Atrasadas', late.length, late.length ? 'bad' : '') +
+      k('Prontas p/ entrega', ready.length, ready.length ? 'good' : '') +
+      k('Entregas em 7 dias', week.length) +
+      k('Faturadas p/ iniciar', P.ORDERS.filter(o => ['faturado', 'aguardando'].includes(st(o).stage)).length);
+
+    // Alertas por OS (aparecem no próprio card)
+    const needs = P.openNeeds(S);
+    const missing = S.materials.filter(m => (needs[m.id] || 0) > m.stock);
+    const low = P.lowStock(S).filter(m => !missing.includes(m));
+    const matName = id => (S.materials.find(m => m.id === id) || {}).name || id;
+    function flagsFor(o) {
+      const f = [], ds = P.dueStatus(st(o));
+      if (ds.kind === 'late') f.push({ k: 'r', t: ds.label });
+      if (ds.kind === 'today') f.push({ k: 'o', t: 'Entrega hoje' });
+      if (P.OPEN.includes(st(o).stage)) {
+        const mine = P.materialsFor(o);
+        missing.filter(m => mine[m.id]).forEach(m => f.push({ k: 'r', t: 'Falta ' + m.name }));
+        low.filter(m => mine[m.id]).forEach(m => f.push({ k: 'y', t: 'Baixo: ' + m.name }));
+      }
+      return f;
+    }
+
+    // Quadro
+    $('openCount').textContent = open.length;
+    $('board').innerHTML = P.STAGES.map(s => {
+      const list = P.ORDERS.filter(o => st(o).stage === s.id);
+      return `<div class="lane${list.length ? ' on' : ''}" data-s="${s.id}"><div class="lane-h">${s.short}<span>${list.length}</span></div>
+        ${list.map(o => {
+          const ds = P.dueStatus(st(o)), prod = o.items.filter(i => i.kind === 'Produto');
+          const changed = lastStages[o.id] && lastStages[o.id] !== s.id;
+          const fl = flagsFor(o), red = fl.some(f => f.k === 'r'), cls = red ? ' warn warn-pulse' : fl.some(f => f.k === 'o') ? ' today' : '';
+          return `<div class="os${cls}${changed ? ' flash' : ''}">
+            <div class="os-top"><b>#${o.id}</b></div>
+            <div class="cl">${esc(o.client)}</div>
+            ${prod.map(i => `<div class="pr">${i.photo ? `<img src="${i.photo}" alt="">` : '<span class="ph"></span>'}<span>${i.qty}× ${esc(i.name)}</span></div>`).join('')}
+            ${fl.length ? `<div class="flags">${fl.map(f => `<span class="flag ${f.k === 'r' ? '' : f.k}">${f.t}</span>`).join('')}</div>` : ''}
+            <div class="ft"><span class="who"><span class="av">${P.initials(o.seller)}</span><span>${esc(o.seller.split(' ')[0])}</span></span><span class="due ${ds.kind}">${ds.kind === 'late' ? P.fmtDate(st(o).due) : ds.label}</span></div>
+          </div>`;
+        }).join('') || '<div class="empty">—</div>'}
+      </div>`;
+    }).join('');
+    lastStages = Object.fromEntries(P.ORDERS.map(o => [o.id, st(o).stage]));
+
+    const anyRed = P.ORDERS.some(o => flagsFor(o).some(f => f.k === 'r'));
+    const live = $('live'); live.classList.toggle('alert', anyRed);
+    $('liveTx').textContent = anyRed ? 'Ao vivo · atenção' : 'Ao vivo';
+
+    // Movimentações
+    const feed = [];
+    P.ORDERS.forEach(o => st(o).history.forEach(h => feed.push({ at: h.at, o, s: P.stageOf(h.stage).label })));
+    feed.sort((a, b) => b.at - a.at);
+    $('feed').innerHTML = feed.slice(0, 12).map(f => `<div class="ev"><i></i><div><b>OS #${f.o.id} → ${f.s}</b><small>${esc(f.o.client)} · ${esc(f.o.seller.split(' ')[0])}</small></div><span class="t" data-at="${f.at}">${ago(f.at)}</span></div>`).join('') || '<div class="empty">Sem movimentações.</div>';
+
+    // Faixa de entregas
+    const next = P.ORDERS.filter(o => st(o).stage !== 'entregue' && st(o).due).sort((a, b) => st(a).due.localeCompare(st(b).due));
+    const items = next.map(o => `<span><b>#${o.id}</b> ${esc(o.client)} <em>· ${P.fmtDate(st(o).due)} · ${P.dueStatus(st(o)).label}</em></span>`).join('') || '<span><em>Nenhuma entrega com prazo.</em></span>';
+    $('ticker').innerHTML = items + items; // duplicado para o loop contínuo
+    tickClock();
+  }
+
+  render();
+  setInterval(render, 10000);                       // atualização periódica
+  setInterval(tickClock, 1000);
+  window.addEventListener('storage', e => { if (e.key && e.key.startsWith('orca.producao')) render(); }); // mudanças de outras abas na hora
+
+  // Tela cheia
+  const fs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+  $('fsBtn').addEventListener('click', fs);
+  document.addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') fs(); });
+})();
+</script>
+</body>
+</html>

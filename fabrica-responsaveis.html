@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsáveis · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .add-form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .add-form .f{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#646464;flex:1;min-width:180px}
+  .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:20px}
+  .mcard{background:#fff;border:1px solid var(--glass-border);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
+  .mc-top{display:flex;align-items:center;gap:12px}
+  .mc-top .av{width:44px;height:44px;border-radius:50%;background:#000;color:#E85002;display:grid;place-items:center;font-weight:700;flex:none}
+  .mc-top b{display:block;font-size:14.5px}
+  .mc-top small{color:var(--muted);font-size:12.5px}
+  .mc-top .rm{margin-left:auto;width:32px;height:32px;border-radius:9px;border:1px solid #ececec;background:#fff;display:grid;place-items:center;cursor:pointer;color:#8a8a8a}
+  .mc-top .rm:hover{color:var(--danger);border-color:var(--danger)}
+  .mc-top .rm svg.i{width:15px;height:15px}
+  .mc-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mc-stats div{background:#f7f7f7;border-radius:12px;padding:10px 12px}
+  .mc-stats small{display:block;font-size:11.5px;color:#8a8a8a}
+  .mc-stats b{font-size:18px}
+  .mc-stats .late b{color:var(--danger)}
+  .mc-os{display:flex;flex-direction:column;gap:6px}
+  .mc-os a{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:7px 10px;border-radius:10px;border:1px solid #f1f1f1}
+  .mc-os a:hover{border-color:#E85002}
+  .mc-os a .due{margin-left:auto}
+</style>
+</head>
+<body data-page="producao" data-sub="responsaveis" data-title="Fábrica">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Responsáveis <span class="pill-count" id="total">0</span></h1>
+        <p>O responsável de cada OS é o vendedor da venda. Veja as OS em produção de cada um.</p>
+      </div>
+    </div>
+
+
+    <section class="team" id="team"></section>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+<script src="assets/producao.js"></script>
+<script>
+(function(){
+  const P = Producao, S = P.load(); P.save(S);
+  const $ = id => document.getElementById(id);
+
+  function render(){
+    $('total').textContent = P.SELLERS.length;
+    $('team').innerHTML = P.SELLERS.map(name => {
+      const all = P.ORDERS.filter(o => o.seller === name);
+      const mine = all.filter(o => S.orders[o.id].stage !== 'entregue');
+      const late = mine.filter(o => P.dueStatus(S.orders[o.id]).kind === 'late').length;
+      return `<article class="mcard">
+        <div class="mc-top"><div class="av">${P.initials(name)}</div><div><b>${P.esc(name)}</b><small>Vendedor · ${all.length} OS no total</small></div></div>
+        <div class="mc-stats"><div><small>OS em aberto</small><b>${mine.length}</b></div><div class="${late ? 'late' : ''}"><small>Atrasadas</small><b>${late}</b></div></div>
+        <div class="mc-os">${mine.map(o => { const st = S.orders[o.id], ds = P.dueStatus(st); return `<a href="fabrica.html#${o.id}"><b>#${o.id}</b>${P.esc(o.client)} · ${P.stageOf(st.stage).short}<span class="due ${ds.kind}">${ds.label}</span></a>`; }).join('') || '<div class="fab-hint">Nenhuma OS em aberto.</div>'}</div>
+      </article>`;
+    }).join('') || '<div class="fab-empty" style="grid-column:1/-1">Nenhum vendedor com OS.</div>';
+    Orca.paintIcons($('team'));
+  }
+  render();
+})();
+</script>
+</body>
+</html>

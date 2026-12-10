@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurações · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .settings{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+  .settings section{scroll-margin-top:20px}
+  .logo-box{display:flex;align-items:center;gap:14px}
+  .logo-box .mark{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--hairline);display:grid;place-items:center;font-weight:700;color:var(--primary-ink);font-size:13px}
+  .preview-row{display:flex;gap:12px;align-items:center}
+  .preview-bar{flex:1;height:42px;border-radius:12px;background:var(--grad);box-shadow:0 8px 18px rgba(232,80,2,.25)}
+  .invite-link{max-width:280px;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:12.5px}
+  @media (max-width:1180px){.settings{grid-template-columns:1fr}.settings .side-tabs{flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body data-page="configuracoes" data-title="Configurações">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Empresa e preferências</div>
+        <h1>Configurações</h1>
+        <p>Ajuste a identidade visual, pagamento e acesso da equipe em um só lugar.</p>
+      </div>
+      <div class="actions">
+        <a href="#empresa" class="btn"><svg class="i" data-i="arrowDown"></svg>Ir para dados</a>
+      </div>
+    </div>
+
+    <div class="settings">
+      <nav class="glass side-tabs sticky">
+        <a href="#empresa" class="active"><svg class="i" data-i="building"></svg>Empresa</a>
+        <a href="#aparencia"><svg class="i" data-i="palette"></svg>Aparência</a>
+        <a href="#usuarios"><svg class="i" data-i="users"></svg>Usuários</a>
+        <a href="#pagamentos"><svg class="i" data-i="card"></svg>Pagamentos</a>
+      </nav>
+
+      <div class="col">
+        <section class="card glow" id="empresa">
+          <div class="card-head"><div><h2><span class="chip sm t-purple"><svg class="i" data-i="building"></svg></span>Dados da empresa</h2><p>Informações usadas nos orçamentos e PDFs.</p></div></div>
+          <div class="form-grid">
+            <div class="field"><label>Nome fantasia</label><input></div>
+            <div class="field"><label>Razão social</label><input></div>
+            <div class="field"><label>CNPJ/CPF</label><input></div>
+            <div class="field"><label>E-mail</label><input type="email"></div>
+            <div class="field"><label>Telefone</label><input></div>
+            <div class="field"><label>Logo (URL)</label><input></div>
+            <div class="field"><label>Cor primária (hex)</label><input></div>
+            <div class="field"><label>Cor secundária (hex)</label><input></div>
+            <div class="field full"><label>Endereço</label><input></div>
+            <div class="field"><label>Validade padrão (dias)</label><input></div>
+            <div class="field"><label>Margem padrão para produtos (%)</label><input></div>
+            <div class="field full"><label>Rodapé (PDF)</label><input></div>
+            <div class="field full"><label>Observações padrão</label><textarea></textarea></div>
+          </div>
+          <div class="divider"></div>
+          <div class="form-actions"><button class="btn btn-primary"><svg class="i" data-i="save"></svg>Salvar</button></div>
+        </section>
+
+        <div class="grid-2" id="aparencia">
+          <section class="card">
+            <div class="card-head"><div><h2>Logo da empresa</h2></div></div>
+            <div class="logo-box">
+              <div class="mark">SUPORTE+</div>
+              <div><b>SUPORTE+</b><div class="muted" style="font-size:13px;margin-top:2px">Atualize a URL da logo no formulário.</div></div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head"><div><h2>Cor do orçamento</h2></div></div>
+            <label class="label">Prévia</label>
+            <div class="preview-row">
+              <div class="swatch" style="background:var(--primary)"></div>
+              <div class="swatch" style="background:var(--violet)"></div>
+              <div class="preview-bar"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="card" id="pagamentos">
+          <div class="card-head"><div><h2><span class="chip sm t-green"><svg class="i" data-i="money"></svg></span>Métodos de pagamento</h2><p>Serão exibidos no portal público do orçamento.</p></div></div>
+          <label class="label">Tipo</label>
+          <div class="chips-select">
+            <label><input type="radio" name="tipo" checked><span>PIX</span></label>
+            <label><input type="radio" name="tipo"><span>Boleto</span></label>
+            <label><input type="radio" name="tipo"><span>Crédito</span></label>
+            <label><input type="radio" name="tipo"><span>Débito</span></label>
+            <label><input type="radio" name="tipo"><span>Dinheiro</span></label>
+            <label><input type="radio" name="tipo"><span>Transferência</span></label>
+            <label><input type="radio" name="tipo"><span>Outro</span></label>
+          </div>
+          <div class="form-grid" style="margin-top:16px">
+            <div class="field"><label>Título</label><input></div>
+            <div class="field" style="display:flex;align-items:flex-end;padding-bottom:9px"><label class="switch" style="margin:0"><input type="checkbox" checked>Ativo</label></div>
+            <div class="field"><label>Chave Pix</label><input></div>
+            <div class="field"><label>Nome do recebedor (opcional)</label><input></div>
+            <div class="field"><label>Banco (opcional)</label><input></div>
+            <div class="field"><label>Link de pagamento (opcional)</label><input></div>
+            <div class="field full"><label>Instruções (opcional)</label><textarea></textarea></div>
+          </div>
+          <div class="form-actions" style="margin-top:16px"><button class="btn btn-primary"><svg class="i" data-i="plus"></svg>Adicionar método</button></div>
+          <div class="divider"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Método</th><th>Tipo</th><th>Status</th><th class="num-c">Ações</th></tr></thead>
+              <tbody><tr><td colspan="4" style="padding:0;border:0"><div class="empty" style="margin-top:12px"><div class="chip t-gray"><svg class="i" data-i="card"></svg></div><b>Nenhum método cadastrado.</b></div></td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" id="usuarios">
+          <div class="card-head"><div><h2><span class="chip sm t-blue"><svg class="i" data-i="users"></svg></span>Usuários e permissões</h2><p>Convide usuários e defina o perfil de acesso.</p></div></div>
+          <div class="toolbar" style="padding:0">
+            <div class="field grow"><label>E-mail</label><div class="input-icon"><svg class="i" data-i="mail"></svg><input type="email"></div></div>
+            <div class="field"><label>Perfil</label><select><option>Admin</option><option>Vendedor</option><option>Financeiro</option><option>Fábrica</option></select></div>
+            <button class="btn btn-primary" style="height:42px"><svg class="i" data-i="send"></svg>Convidar</button>
+          </div>
+
+          <div class="section-title" style="margin-top:24px">Convites pendentes</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>E-mail</th><th>Perfil</th><th class="num-c">Ações</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><b>tarcisio@suportemais.com</b><span class="cell-sub invite-link">https://orca.devmais.com/cadastro?invite=m1KT…</span></td>
+                  <td><span class="badge purple">Admin</span></td>
+                  <td class="num-c"><button class="mini danger"><svg class="i" data-i="ban"></svg>Revogar</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section-title" style="margin-top:24px">Membros</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Usuário</th><th>Perfil</th><th class="num-c">Ações</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="person"><div class="avatar sm">D</div><div>Daniel<small>danielroberto@suportemais.com</small></div></div></td>
+                  <td><span class="badge purple">Admin</span></td>
+                  <td class="num-c"><span class="badge gray plain">Owner</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+<script>
+  // Destaca a aba da seção visível
+  const tabs = [...document.querySelectorAll('.side-tabs a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-30% 0px -60% 0px' });
+  ['empresa','aparencia','pagamentos','usuarios'].forEach(id => io.observe(document.getElementById(id)));
+</script>
+</body>
+</html>

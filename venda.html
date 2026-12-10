@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venda/OS #0002 · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .pay-progress{margin-top:18px}
+  .pay-progress .track{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+  .pay-progress .track span{display:block;height:100%;border-radius:999px;background:var(--mint)}
+  .pay-progress small{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:rgba(255,255,255,.65)}
+</style>
+<style>
+  .prod-steps{display:flex;flex-direction:column;gap:2px;position:relative}
+  .ps{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:13px;color:#8a8a8a;position:relative}
+  .ps:not(:last-child)::after{content:"";position:absolute;left:12px;top:33px;bottom:-9px;width:2px;background:#ececec}
+  .ps.done:not(:last-child)::after{background:var(--mint)}
+  .ps i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;background:#f1f1f1;color:#8a8a8a;flex:none;position:relative;z-index:1}
+  .ps.done{color:#333}.ps.done i{background:#fdeee5;color:var(--primary)}
+  .ps.cur{color:#000;font-weight:600}.ps.cur i{background:var(--mint);color:#fff;box-shadow:0 0 0 4px #fdeee5}
+</style>
+</head>
+<body data-page="vendas" data-title="Vendas/OS">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <a href="vendas.html" class="back"><svg class="i" data-i="arrowLeft" style="width:16px;height:16px"></svg>Vendas/OS</a>
+        <h1>Venda/OS #0002 <span class="badge amber">Em aberto</span></h1>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col">
+        <section class="card">
+          <div class="card-head"><div><h2>Itens</h2></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Descrição</th><th class="num-c">Qtd</th><th class="num-c">Unit.</th><th class="num-c">Total</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="item-cell"><div class="thumb"><svg class="i" data-i="box"></svg></div><b>Monitor Gamer ASUS TUF 24.5", Full HD, 200HZ</b></div></td>
+                  <td class="num-c">1</td><td class="num-c">R$ 1.454,53</td><td class="num-c"><b>R$ 1.454,53</b></td>
+                </tr>
+                <tr>
+                  <td><div class="item-cell"><div class="thumb"><svg class="i" data-i="wrench"></svg></div><b>SUPORTE TÉCNICO</b></div></td>
+                  <td class="num-c">1</td><td class="num-c">R$ 250,00</td><td class="num-c"><b>R$ 250,00</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card glow">
+          <div class="card-head"><div><h2><span class="chip sm t-green"><svg class="i" data-i="money"></svg></span>Pagamentos</h2></div></div>
+          <form class="form-grid g3" onsubmit="return false">
+            <div class="field"><label>Valor</label><div class="prefix"><span>R$</span><input placeholder="0,00" value="1.001,53"></div></div>
+            <div class="field"><label>Data (opcional)</label><input type="date"></div>
+            <div class="field"><label>Tipo (opcional)</label>
+              <select><option>Selecionar</option><option>Pix</option><option>Transferência</option><option>Boleto</option><option>Cartão (crédito)</option><option>Cartão (débito)</option><option>Dinheiro</option><option>Outro</option></select></div>
+            <div class="field"><label>Método (opcional)</label><input placeholder="Ex: Pix Nubank"></div>
+            <div class="field"><label>Observação (opcional)</label><input placeholder="Ex: entrada / sinal"></div>
+            <div class="field" style="display:flex;align-items:flex-end"><button class="btn btn-success btn-block" style="height:42px"><svg class="i" data-i="check"></svg>Registrar pagamento</button></div>
+          </form>
+          <div class="divider"></div>
+          <div class="empty">
+            <div class="chip sm t-gray"><svg class="i" data-i="wallet"></svg></div>
+            <b>Nenhum pagamento registrado ainda.</b>
+          </div>
+        </section>
+      </div>
+
+      <div class="col sticky">
+        <section class="card dark">
+          <div class="card-head"><div><h2>Resumo</h2></div></div>
+          <div class="lines">
+            <div class="line"><span>Subtotal</span><b>R$ 1.704,53</b></div>
+            <div class="line minus"><span>Desconto</span><b>- R$ 703,00</b></div>
+            <div class="line total"><span>Total</span><b>R$ 1.001,53</b></div>
+            <div class="line"><span>Pago</span><b>R$ 0,00</b></div>
+            <div class="line"><span>Falta</span><b>R$ 1.001,53</b></div>
+          </div>
+          <div class="pay-progress">
+            <div class="track"><span style="width:0%"></span></div>
+            <small><span>Pago R$ 0,00</span><span>Total R$ 1.001,53</span></small>
+          </div>
+        </section>
+
+        <section class="card" id="prodCard">
+          <div class="card-head"><div><h2><span class="chip sm"><svg class="i" data-i="factory"></svg></span>Produção</h2><p id="prodNow">Etapa atual na fábrica.</p></div><a href="fabrica.html#0002" class="link">Ver no quadro</a></div>
+          <div class="prod-steps" id="prodSteps"></div>
+        </section>
+
+        <a href="orcamento.html" class="btn btn-block"><svg class="i" data-i="file"></svg>Abrir orçamento #0002<svg class="i" data-i="arrowRight"></svg></a>
+
+        <section class="card">
+          <div class="card-head"><div><h2>Cliente</h2></div></div>
+          <div class="person" style="margin-bottom:16px"><div class="avatar">G</div><div>Gabriel Oliveira<small>Vendedor: Daniel Roberto Marques de Melo</small></div></div>
+          <div class="list">
+            <div class="row"><div class="chip sm t-purple"><svg class="i" data-i="note"></svg></div><div class="txt"><small>CPF/CNPJ</small><b>63095153309</b></div></div>
+            <div class="row"><div class="chip sm t-blue"><svg class="i" data-i="mail"></svg></div><div class="txt"><small>E-mail</small><b>gabrielods.ce@hotmail.com</b></div></div>
+            <div class="row"><div class="chip sm t-green"><svg class="i" data-i="phone"></svg></div><div class="txt"><small>Telefone</small><b>85996472283</b></div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+<script src="assets/producao.js"></script>
+<script>
+  // Etapa da produção desta venda/OS (mesmo quadro da fábrica)
+  (function(){
+    const { STAGES, load, save, stageOf, fmt } = Producao;
+    const st = load(); save(st);
+    const o = st.orders["0002"], cur = STAGES.findIndex(s => s.id === o.stage);
+    document.getElementById("prodNow").textContent = "Desde " + fmt(o.history[o.history.length-1].at);
+    document.getElementById("prodSteps").innerHTML = STAGES.map((s, i) =>
+      `<div class="ps ${i < cur ? "done" : i === cur ? "cur" : ""}"><i>${i < cur ? "✓" : i + 1}</i><span>${s.label}</span></div>`).join("");
+    Orca.paintIcons(document.getElementById("prodCard"));
+  })();
+</script>
+</body>
+</html>

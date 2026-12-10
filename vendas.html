@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendas/OS · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  tbody tr.link-row{cursor:pointer}
+</style>
+</head>
+<body data-page="vendas" data-title="Vendas/OS">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Vendas/OS <span class="pill-count">2</span></h1>
+        <p>Gerencie e acompanhe todos os pedidos convertidos em venda ou ordem de serviço.</p>
+      </div>
+    </div>
+
+    <nav class="tabs glass" aria-label="Status">
+      <a href="#" class="active">Todos</a>
+      <a href="#">Em aberto</a>
+      <a href="#">Parcialmente pago</a>
+      <a href="#">Pago</a>
+      <a href="#">Cancelado</a>
+    </nav>
+
+    <section class="card toolbar" aria-label="Filtros">
+      <div class="field grow"><label>Buscar</label>
+        <div class="input-icon"><svg class="i" data-i="search"></svg><input placeholder="Cliente ou número"></div></div>
+      <div class="field"><label>Vendedor</label>
+        <select><option>Todos</option><option>Daniel Roberto Marques de Melo</option><option>Tarcisio</option></select></div>
+      <div class="field"><label>Status</label>
+        <select><option>Todos</option><option>Em aberto</option><option>Parcialmente pago</option><option>Pago</option><option>Cancelado</option></select></div>
+      <button class="btn btn-primary" style="height:42px"><svg class="i" data-i="filter"></svg>Aplicar</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div><h2>Lista de vendas e OS</h2></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Venda/OS</th><th>Cliente</th><th>Vendedor</th><th>Status</th><th class="num-c">Total</th><th>Atualizado</th><th></th></tr></thead>
+          <tbody>
+            <tr class="link-row" onclick="location.href='venda.html'">
+              <td><span class="mono">#0002</span><span class="cell-sub">Origem: Orçamento #0002</span></td>
+              <td><div class="person"><div class="avatar sm">G</div>Gabriel Oliveira</div></td>
+              <td>Daniel Roberto Marques de Melo</td>
+              <td><span class="badge amber">Em aberto</span></td>
+              <td class="num-c"><b>R$ 1.001,53</b></td>
+              <td>10/12/2026</td>
+              <td class="num-c"><a href="venda.html" class="open-btn">Abrir<svg class="i" data-i="arrowRight" style="width:14px;height:14px"></svg></a></td>
+            </tr>
+            <tr class="link-row" onclick="location.href='venda.html'">
+              <td><span class="mono">#0001</span><span class="cell-sub">Origem: Orçamento #0001</span></td>
+              <td><div class="person"><div class="avatar sm">G</div>Gabriel Oliveira</div></td>
+              <td>Tarcisio</td>
+              <td><span class="badge green">Pago</span></td>
+              <td class="num-c"><b>R$ 1.704,53</b></td>
+              <td>05/10/2026</td>
+              <td class="num-c"><a href="venda.html" class="open-btn">Abrir<svg class="i" data-i="arrowRight" style="width:14px;height:14px"></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+</body>
+</html>

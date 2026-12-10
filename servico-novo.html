@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novo serviço · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+</head>
+<body data-page="servicos" data-title="Serviços">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <a href="servicos.html" class="back"><svg class="i" data-i="arrowLeft" style="width:16px;height:16px"></svg>Voltar</a>
+        <h1>Novo serviço</h1>
+        <p>Cadastre um serviço para reutilizar em orçamentos.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card glow">
+        <div class="card-head"><div><h2><span class="chip sm t-purple"><svg class="i" data-i="wrench"></svg></span>Dados do serviço</h2></div></div>
+        <div class="form-grid">
+          <div class="field"><label>Nome</label><input></div>
+          <div class="field"><label>Preço unitário</label><div class="prefix"><span>R$</span><input placeholder="0,00"></div></div>
+          <div class="field full"><label>Descrição (opcional)</label><textarea></textarea></div>
+          <div class="full"><label class="switch"><input type="checkbox" checked>Ativo</label></div>
+        </div>
+        <div class="divider"></div>
+        <div class="form-actions">
+          <a href="servicos.html" class="btn">Cancelar</a>
+          <button class="btn btn-primary"><svg class="i" data-i="save"></svg>Salvar</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+</body>
+</html>

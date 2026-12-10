@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+</head>
+<body data-page="dashboard" data-title="Dashboard">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Visão geral</h1>
+        <p>Resumo operacional de SUPORTE+.</p>
+      </div>
+      <div class="actions">
+        <a href="orcamentos.html" class="btn">Ver orçamentos</a>
+        <a href="vendas.html" class="btn">Nova venda/OS</a>
+        <a href="orcamento-novo.html" class="btn btn-primary"><svg class="i" data-i="plus" style="width:16px;height:16px"></svg>Novo orçamento</a>
+      </div>
+    </div>
+
+    <section class="card filters" aria-label="Filtros">
+      <div class="field"><label>Período (de)</label><input type="date"></div>
+      <div class="field"><label>Período (até)</label><input type="date"></div>
+      <div class="field"><label>Vendedor</label>
+        <select><option>Todos</option><option>Daniel Roberto Marques de Melo</option><option>Tarcisio</option></select></div>
+      <div class="field"><label>Status do orçamento</label>
+        <select><option>Todos</option><option>Rascunho</option><option>Enviado</option><option>Visualizado</option><option>Aprovado</option><option>Recusado</option><option>Expirado</option></select></div>
+      <div class="field"><label>Forma de pagamento</label>
+        <select><option>Todas</option><option>PIX</option><option>Boleto</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option><option>Transferência</option><option>Outra</option></select></div>
+      <button class="btn btn-primary"><svg class="i" data-i="filter" style="width:16px;height:16px"></svg>Aplicar filtros</button>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi dark"><div class="chip"><svg class="i" data-i="trend"></svg></div><div class="lbl">Faturamento do mês</div><div class="val">R$ 1.001,53</div></div>
+      <div class="kpi t-green"><div class="chip"><svg class="i" data-i="wallet"></svg></div><div class="lbl">Receita recebida</div><div class="val">R$ 0,00</div></div>
+      <div class="kpi t-amber"><div class="chip"><svg class="i" data-i="clock"></svg></div><div class="lbl">Receita pendente</div><div class="val">R$ 0,00</div></div>
+      <div class="kpi t-blue"><div class="chip"><svg class="i" data-i="file"></svg></div><div class="lbl">Orçamentos em aberto</div><div class="val">0</div></div>
+      <div class="kpi dark"><div class="chip"><svg class="i" data-i="target"></svg></div><div class="lbl">Taxa de conversão geral</div><div class="kpi-row"><div class="val">100,0%</div><svg class="ring" viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="19"/><circle class="prog" cx="23" cy="23" r="19" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg></div></div>
+      <div class="kpi t-rose"><div class="chip"><svg class="i" data-i="box"></svg></div><div class="lbl">Ticket médio geral</div><div class="val">R$ 1.001,53</div></div>
+    </section>
+
+    <div class="grid">
+      <div class="col">
+
+        <section class="card glow">
+          <div class="card-head"><div><h2>Funil comercial geral</h2></div></div>
+          <div class="funnel" id="funnel"></div>
+        </section>
+
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-head"><div><h2>Resumo financeiro</h2></div></div>
+            <div class="list">
+              <div class="row"><div class="chip t-green"><svg class="i" data-i="arrowDown"></svg></div><div class="txt"><b>Recebido no mês</b></div><div class="amt">R$ 0,00</div></div>
+              <div class="row"><div class="chip t-amber"><svg class="i" data-i="clock"></svg></div><div class="txt"><b>Pendente de recebimento</b></div><div class="amt">R$ 0,00</div></div>
+              <div class="row"><div class="chip t-red"><svg class="i" data-i="alert"></svg></div><div class="txt"><b>Vencido</b></div><div class="amt">R$ 0,00</div></div>
+              <div class="row"><div class="chip t-purple"><svg class="i" data-i="calc"></svg></div><div class="txt"><b>Total previsto</b></div><div class="amt">R$ 0,00</div></div>
+            </div>
+            <div class="note">Sem filtro de forma de pagamento.</div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><h2>Alertas de gestão</h2></div></div>
+            <div class="list">
+              <a href="orcamentos.html" class="row clickable"><div class="chip t-amber"><svg class="i" data-i="hourglass"></svg></div><div class="txt"><b>Orçamentos parados há mais de 7 dias</b><small>Acompanhe e destrave o funil com follow-up.</small></div><span class="count">0</span></a>
+              <a href="vendedores.html" class="row clickable"><div class="chip t-red"><svg class="i" data-i="userX"></svg></div><div class="txt"><b>Vendedores sem vendas no período</b><small>Ponto de atenção para gestão e coaching.</small></div><span class="count hot">1</span></a>
+              <a href="vendas.html" class="row clickable"><div class="chip t-rose"><svg class="i" data-i="card"></svg></div><div class="txt"><b>Cobranças vencidas</b><small>Evite acúmulo de inadimplência.</small></div><span class="count">0</span></a>
+              <a href="orcamentos.html" class="row clickable"><div class="chip t-blue"><svg class="i" data-i="trendDown"></svg></div><div class="txt"><b>Queda na conversão</b><small>Sem período anterior para comparação.</small></div><span class="count">—</span></a>
+              <a href="clientes.html" class="row clickable"><div class="chip t-violet"><svg class="i" data-i="userPlus"></svg></div><div class="txt"><b>Clientes sem vendedor atribuído</b><small>Atribua responsável para aumentar conversão.</small></div><span class="count">0</span></a>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <div class="card-head"><div><h2>Orçamentos por status</h2><p>Distribuição geral no período selecionado.</p></div></div>
+          <div class="donut-wrap"><div class="donut-box"><div class="donut" id="donut"></div><div class="donut-center"><div><b id="donutTotal">1</b><small>orçamentos</small></div></div></div></div>
+          <div class="legend" id="legend"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><div><h2>Produtos e serviços mais vendidos</h2></div></div>
+          <div class="list">
+            <div class="row"><div class="chip t-blue"><svg class="i" data-i="monitor"></svg></div><div class="txt"><b>Monitor Gamer ASUS TUF 24.5", Full HD, 200HZ</b><small>Produto · 1</small></div><div class="amt">R$ 1.454,53</div></div>
+            <div class="row"><div class="chip t-purple"><svg class="i" data-i="wrench"></svg></div><div class="txt"><b>SUPORTE TÉCNICO</b><small>Serviço · 1</small></div><div class="amt">R$ 250,00</div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+      <section class="card">
+        <div class="card-head"><div><h2>Performance dos vendedores</h2></div><a href="vendedores.html" class="link">Equipe de vendas</a></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Vendedor</th><th class="num-c">Orçamentos criados</th><th class="num-c">Orçamentos aprovados</th><th class="num-c">Vendas/OS</th><th class="num-c">Total vendido</th><th class="num-c">Conversão</th><th class="num-c">Ticket médio</th></tr></thead>
+            <tbody>
+              <tr><td><div class="person"><div class="avatar">D</div>Daniel Roberto Marques de Melo</div></td><td class="num-c">1</td><td class="num-c">2</td><td class="num-c">1</td><td class="num-c"><b>R$ 1.001,53</b></td><td class="num-c"><span class="badge green">100,0%</span></td><td class="num-c">R$ 1.001,53</td></tr>
+              <tr><td><div class="person"><div class="avatar">T</div>Tarcisio</div></td><td class="num-c">0</td><td class="num-c">0</td><td class="num-c">0</td><td class="num-c"><b>R$ 0,00</b></td><td class="num-c"><span class="badge purple">0,0%</span></td><td class="num-c">R$ 0,00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><div><h2>Orçamentos recentes da empresa</h2><p>SUPORTE+ · últimos atualizados</p></div><a href="orcamentos.html" class="link">Ver todos</a></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Número</th><th>Cliente</th><th>Vendedor</th><th>Status</th><th class="num-c">Total</th><th>Data</th><th class="num-c">Ação</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">#2</td><td>Gabriel Oliveira</td><td>Daniel Roberto Marques de Melo</td><td><span class="badge green">Aprovado</span></td><td class="num-c"><b>R$ 1.001,53</b></td><td>10/12/26, 19:48</td><td class="num-c"><a href="orcamento.html" class="open-btn">Abrir<svg class="i" data-i="arrowRight" style="width:14px;height:14px"></svg></a></td></tr>
+              <tr><td class="mono">#1</td><td>Gabriel Oliveira</td><td>Tarcisio</td><td><span class="badge green">Aprovado</span></td><td class="num-c"><b>R$ 1.704,53</b></td><td>05/10/26, 18:51</td><td class="num-c"><a href="orcamento.html" class="open-btn">Abrir<svg class="i" data-i="arrowRight" style="width:14px;height:14px"></svg></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    <div class="updated">Atualizado: 10/12/26, 20:21</div>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+<script>
+  // Status do funil e dos orçamentos (mesmos dados do painel atual)
+  const stages = [
+    {name:'Rascunho', n:0, sub:'Base', c:'#D9D9D9'},
+    {name:'Enviado', n:0, sub:'—', c:'#A7A7A7'},
+    {name:'Visualizado', n:0, sub:'—', c:'#646464'},
+    {name:'Aprovado', n:0, sub:'—', c:'#F6A26B'},
+    {name:'Convertido em venda/OS', n:1, sub:'—', c:'#E85002'},
+  ];
+  const max = Math.max(1, ...stages.map(s=>s.n));
+  document.getElementById('funnel').innerHTML = stages.map(s=>`
+    <div class="stage" style="--c:${s.c}">
+      <div class="name"><span class="dot"></span>${s.name}</div>
+      <div class="bar"><span style="width:${s.n/max*100}%"></span></div>
+      <div class="num">${s.n}<small>${s.sub}</small></div>
+    </div>`).join('');
+
+  const status = [
+    {name:'Rascunho', n:0, pct:'0%', c:'#D9D9D9'},
+    {name:'Enviado', n:0, pct:'0%', c:'#A7A7A7'},
+    {name:'Visualizado', n:0, pct:'0%', c:'#646464'},
+    {name:'Aprovado', n:0, pct:'0%', c:'#F6A26B'},
+    {name:'Convertido em venda/OS', n:1, pct:'100%', c:'#E85002'},
+  ];
+  const total = status.reduce((a,s)=>a+s.n,0);
+  let acc = 0;
+  const stops = total ? status.filter(s=>s.n).map(s=>{const a=acc; acc+=s.n/total*360; return `${s.c} ${a}deg ${acc}deg`}).join(',') : '#f1f1f1 0deg 360deg';
+  document.getElementById('donut').style.background = `conic-gradient(${stops})`;
+  document.getElementById('donutTotal').textContent = total;
+  document.getElementById('legend').innerHTML = status.map(s=>`
+    <div class="legend-row"><div class="name"><span class="dot" style="--c:${s.c}"></span>${s.name}</div><div class="pct">${s.pct}</div><div class="n">${s.n}</div></div>`).join('');
+
+</script>
+</body>
+</html>

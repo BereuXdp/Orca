@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Oliveira · Clientes · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .pay{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .pay-method{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--fg)}
+  .pay-method svg.i{width:15px;height:15px;color:var(--primary)}
+  .hist td:nth-child(3),.hist td:nth-child(5){white-space:normal}
+  .hist td:nth-child(5){min-width:220px}
+  .pay-none{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body data-page="clientes" data-title="Clientes">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="avatar lg">G</div>
+        <div>
+          <a href="clientes.html" class="back" style="margin-bottom:4px"><svg class="i" data-i="arrowLeft" style="width:16px;height:16px"></svg>Clientes</a>
+          <h1>Gabriel Oliveira <span class="badge green">Ativo</span></h1>
+          <p>Detalhes do cliente e vínculo comercial.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a href="clientes.html" class="btn"><svg class="i" data-i="arrowLeft"></svg>Voltar</a>
+        <a href="cliente-novo.html" class="btn btn-primary"><svg class="i" data-i="edit"></svg>Editar</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card glow">
+        <div class="card-head"><div><h2><span class="chip sm t-purple"><svg class="i" data-i="user"></svg></span>Informações</h2></div></div>
+        <div class="kv">
+          <div class="item"><small>Nome</small><b>Gabriel Oliveira</b></div>
+          <div class="item"><small>Vendedor</small><b>Tarcisio</b></div>
+          <div class="item"><small>CPF/CNPJ</small><b>630.951.533-09</b></div>
+          <div class="item"><small>Telefone</small><b>85996472283</b></div>
+          <div class="item"><small>E-mail</small><b>gabrielods.ce@hotmail.com</b></div>
+          <div class="item"><small>Criado em</small><b>05/10/2026</b></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><div><h2><span class="chip sm t-amber"><svg class="i" data-i="note"></svg></span>Observações</h2></div></div>
+        <div class="empty">
+          <b>Nenhuma observação cadastrada.</b>
+        </div>
+      </section>
+    </div>
+    <section class="kpis k4" style="margin-top:20px">
+      <div class="kpi compact"><div class="chip"><svg class="i" data-i="cart"></svg></div><div><div class="lbl">Compras</div><div class="val">2</div></div></div>
+      <div class="kpi compact"><div class="chip"><svg class="i" data-i="check"></svg></div><div><div class="lbl">Total pago</div><div class="val">R$ 1.704,53</div></div></div>
+      <div class="kpi compact"><div class="chip"><svg class="i" data-i="hourglass"></svg></div><div><div class="lbl">Em aberto</div><div class="val">R$ 1.001,53</div></div></div>
+      <div class="kpi compact dark"><div class="chip"><svg class="i" data-i="wallet"></svg></div><div><div class="lbl">Total comprado</div><div class="val">R$ 2.706,06</div></div></div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <div class="card-head"><div><h2><span class="chip sm"><svg class="i" data-i="cart"></svg></span>Histórico de compras</h2><p>Vendas/OS do cliente e como foram pagas.</p></div></div>
+      <div class="table-wrap">
+        <table class="hist">
+          <thead><tr><th>Venda/OS</th><th>Data</th><th>Vendedor</th><th>Status</th><th>Pagamento</th><th class="num-c">Total</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="mono">#0002</span><span class="cell-sub">Origem: Orçamento #0002</span></td>
+              <td>10/12/2026</td>
+              <td>Daniel Roberto Marques de Melo</td>
+              <td><span class="badge amber">Em aberto</span></td>
+              <td><span class="pay-none">Nenhum pagamento registrado</span></td>
+              <td class="num-c"><b>R$ 1.001,53</b><span class="cell-sub">Pago R$ 0,00</span></td>
+              <td class="num-c"><a href="venda.html" class="open-btn">Abrir<svg class="i" data-i="arrowRight" style="width:14px;height:14px"></svg></a></td>
+            </tr>
+            <tr>
+              <td><span class="mono">#0001</span><span class="cell-sub">Origem: Orçamento #0001</span></td>
+              <td>05/10/2026</td>
+              <td>Tarcisio</td>
+              <td><span class="badge green">Pago</span></td>
+              <td><div class="pay"><span class="pay-method"><svg class="i" data-i="card"></svg>NUBANK</span><span class="cell-sub">Entrada 1500 pix + 204,53 no dinheiro · 05/10/2026</span></div></td>
+              <td class="num-c"><b>R$ 1.704,53</b><span class="cell-sub">Pago R$ 1.704,53</span></td>
+              <td class="num-c"><a href="venda.html" class="open-btn">Abrir<svg class="i" data-i="arrowRight" style="width:14px;height:14px"></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+</body>
+</html>

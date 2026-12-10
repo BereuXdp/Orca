@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novo cliente · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+</head>
+<body data-page="clientes" data-title="Clientes">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <a href="clientes.html" class="back"><svg class="i" data-i="arrowLeft" style="width:16px;height:16px"></svg>Clientes</a>
+        <h1>Novo cliente</h1>
+        <p>Cadastre um cliente para usar em orçamentos.</p>
+      </div>
+      <div class="actions">
+        <a href="clientes.html" class="btn"><svg class="i" data-i="arrowLeft"></svg>Voltar</a>
+      </div>
+    </div>
+
+    <form class="grid" onsubmit="return false">
+      <section class="card glow">
+        <div class="card-head"><div><h2><span class="chip sm t-purple"><svg class="i" data-i="userPlus"></svg></span>Dados do cliente</h2></div></div>
+        <div class="form-grid">
+          <div class="field full"><label>Vendedor</label>
+            <select><option>Selecione</option><option>Daniel Roberto Marques de Melo</option><option>Tarcisio</option></select></div>
+          <div class="field full"><label>Nome</label><input type="text"></div>
+          <div class="field"><label>E-mail</label><input type="email"></div>
+          <div class="field"><label>Telefone</label><input type="text"></div>
+          <div class="field full"><label>CPF/CNPJ</label><input type="text" placeholder="000.000.000-00 ou 00.000.000/0000-00"></div>
+        </div>
+      </section>
+
+      <div class="col sticky">
+        <section class="card">
+          <div class="card-head"><div><h2><span class="chip sm t-amber"><svg class="i" data-i="note"></svg></span>Observações</h2></div></div>
+          <div class="field"><label class="sr">Observações</label><textarea rows="6"></textarea></div>
+        </section>
+        <div class="form-actions">
+          <a href="clientes.html" class="btn">Cancelar</a>
+          <button class="btn btn-primary"><svg class="i" data-i="save"></svg>Salvar</button>
+        </div>
+      </div>
+    </form>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+</body>
+</html>

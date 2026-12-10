@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamentos · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+</head>
+<body data-page="orcamentos" data-title="Orçamentos">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Orçamentos <span class="pill-count">2</span></h1>
+        <p>Gerencie propostas, acompanhe status e converta em pedido.</p>
+      </div>
+      <div class="actions">
+        <a href="orcamento-novo.html" class="btn btn-primary"><svg class="i" data-i="plus"></svg>Novo orçamento</a>
+      </div>
+    </div>
+
+    <section class="kpis k4">
+      <div class="kpi compact t-purple"><div class="chip"><svg class="i" data-i="file"></svg></div><div><div class="lbl">Total</div><div class="val">2</div></div></div>
+      <div class="kpi compact t-amber"><div class="chip"><svg class="i" data-i="hourglass"></svg></div><div><div class="lbl">Aguardando aprovação</div><div class="val">0</div></div></div>
+      <div class="kpi compact t-green"><div class="chip"><svg class="i" data-i="check"></svg></div><div><div class="lbl">Aprovados</div><div class="val">0</div></div></div>
+      <div class="kpi compact dark"><div class="chip"><svg class="i" data-i="wallet"></svg></div><div><div class="lbl">Valor na lista</div><div class="val">R$ 2.706,06</div></div></div>
+    </section>
+
+    <nav class="tabs glass" aria-label="Status">
+      <a href="orcamentos.html" class="active">Todos <span class="n">2</span></a>
+      <a href="#">Rascunho <span class="n">0</span></a>
+      <a href="#">Enviado <span class="n">0</span></a>
+      <a href="#">Visualizado <span class="n">0</span></a>
+      <a href="#">Aprovado <span class="n">0</span></a>
+      <a href="#">Recusado <span class="n">0</span></a>
+      <a href="#">Expirado <span class="n">0</span></a>
+      <a href="#">Convertido <span class="n">2</span></a>
+    </nav>
+
+    <section class="card toolbar" aria-label="Filtros">
+      <div class="field grow"><label>Buscar</label><div class="input-icon"><svg class="i" data-i="search"></svg><input placeholder="Cliente ou número"></div></div>
+      <div class="field"><label>Vendedor</label><select><option>Todos</option><option>Daniel Roberto Marques de Melo</option><option>Tarcisio</option></select></div>
+      <div class="field"><label>Status</label><select><option>Todos</option><option>Rascunho</option><option>Enviado</option><option>Visualizado</option><option>Aprovado</option><option>Recusado</option><option>Expirado</option><option>Convertido</option></select></div>
+      <div class="field"><label>De</label><input type="date"></div>
+      <div class="field"><label>Até</label><input type="date"></div>
+      <button class="btn btn-primary"><svg class="i" data-i="filter"></svg>Aplicar</button>
+    </section>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Orçamento</th><th>Cliente</th><th>Vendedor</th><th>Atualizado</th><th class="num-c">Valor</th><th>Status</th><th class="num-c">Ações</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="orcamento.html" class="mono">#2</a></td>
+              <td><div class="person"><div class="avatar sm">G</div>Gabriel Oliveira</div></td>
+              <td>Daniel Roberto Marques de Melo</td>
+              <td class="muted">10/12/26, 19:48</td>
+              <td class="num-c"><b>R$ 1.001,53</b></td>
+              <td><span class="badge green">Convertido</span></td>
+              <td class="num-c"><div class="mini-actions">
+                <a href="orcamento.html" class="mini" title="Visualizar"><svg class="i" data-i="eye"></svg><span class="lbl">Visualizar</span></a>
+                <a href="orcamento-novo.html" class="mini neutral" title="Editar"><svg class="i" data-i="edit"></svg><span class="lbl">Editar</span></a>
+                <a href="orcamento-pdf.html" class="mini neutral" title="Imprimir PDF"><svg class="i" data-i="printer"></svg><span class="lbl">Imprimir PDF</span></a>
+              </div></td>
+            </tr>
+            <tr>
+              <td><a href="orcamento.html" class="mono">#1</a></td>
+              <td><div class="person"><div class="avatar sm">G</div>Gabriel Oliveira</div></td>
+              <td>Tarcisio</td>
+              <td class="muted">05/10/26, 18:51</td>
+              <td class="num-c"><b>R$ 1.704,53</b></td>
+              <td><span class="badge green">Convertido</span></td>
+              <td class="num-c"><div class="mini-actions">
+                <a href="orcamento.html" class="mini" title="Visualizar"><svg class="i" data-i="eye"></svg><span class="lbl">Visualizar</span></a>
+                <a href="orcamento-novo.html" class="mini neutral" title="Editar"><svg class="i" data-i="edit"></svg><span class="lbl">Editar</span></a>
+                <a href="orcamento-pdf.html" class="mini neutral" title="Imprimir PDF"><svg class="i" data-i="printer"></svg><span class="lbl">Imprimir PDF</span></a>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+</body>
+</html>

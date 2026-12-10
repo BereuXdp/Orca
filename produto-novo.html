@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novo produto · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .suggest{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);margin-top:16px}
+  .suggest small{display:block;color:rgba(255,255,255,.65);font-size:12px;margin-bottom:4px}
+  .suggest b{font-size:24px;font-weight:700;letter-spacing:-.02em}
+  .card.dark .field label{color:rgba(255,255,255,.7)}
+  .card.dark .field input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
+  .card.dark .field input::placeholder{color:rgba(255,255,255,.4)}
+  .card.dark .field input:focus{background:rgba(255,255,255,.14);border-color:#F16001}
+  .card.dark .prefix span{color:rgba(255,255,255,.6)}
+</style>
+</head>
+<body data-page="produtos" data-title="Produtos">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <a href="produtos.html" class="back"><svg class="i" data-i="arrowLeft" style="width:16px;height:16px"></svg>Voltar</a>
+        <h1>Novo produto</h1>
+        <p>Cadastre um produto para reutilizar em orçamentos.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col">
+        <section class="card glow">
+          <div class="card-head"><div><h2><span class="chip sm t-purple"><svg class="i" data-i="box"></svg></span>Dados do produto</h2></div></div>
+
+          <label class="label">Foto do produto (opcional)</label>
+          <label class="dropzone" style="cursor:pointer">
+            <div class="thumb"><svg class="i" data-i="image" style="width:26px;height:26px"></svg></div>
+            <div style="flex:1"><b>Sem foto</b></div>
+            <span class="btn btn-sm"><svg class="i" data-i="upload"></svg>Escolher</span>
+            <input type="file" accept="image/*" class="sr">
+          </label>
+
+          <div class="form-grid" style="margin-top:18px">
+            <div class="field full"><label>Nome</label><input></div>
+            <div class="field"><label>SKU (opcional)</label><input></div>
+            <div class="field"><label>Preço unitário</label><div class="prefix"><span>R$</span><input id="preco" placeholder="0,00"></div></div>
+            <div class="field full"><label>Descrição (opcional)</label><textarea></textarea></div>
+            <div class="full"><label class="switch"><input type="checkbox" checked>Ativo</label></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div><h2><span class="chip sm t-blue"><svg class="i" data-i="layers"></svg></span>Composição</h2>
+            <p>Configure produtos que serão adicionados automaticamente ao orçamento junto com este produto.</p></div>
+          </div>
+          <div class="empty">
+            <div class="chip t-violet"><svg class="i" data-i="layers"></svg></div>
+            <b>Nenhum componente.</b>
+            <span>Os orçamentos receberão só este produto.</span>
+          </div>
+          <div style="margin-top:14px"><button class="btn"><svg class="i" data-i="plus"></svg>Adicionar produto</button></div>
+        </section>
+
+        <div class="form-actions">
+          <a href="produtos.html" class="btn">Cancelar</a>
+          <button class="btn btn-primary"><svg class="i" data-i="save"></svg>Salvar</button>
+        </div>
+      </div>
+
+      <div class="col sticky">
+        <section class="card dark">
+          <div class="card-head"><div><h2><svg class="i" data-i="percent"></svg>Precificação</h2></div></div>
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <div class="field"><label>Último valor de compra</label><div class="prefix"><span>R$</span><input placeholder="0,00"></div></div>
+            <div class="field"><label>Preço de custo</label><div class="prefix"><span>R$</span><input id="custo" placeholder="0,00"></div></div>
+            <div class="field"><label>Margem desejada (%)</label><input id="margem" placeholder="30"></div>
+          </div>
+          <div class="suggest">
+            <div><small>Preço sugerido</small><b id="sugerido">R$ 0,00</b></div>
+            <button class="btn btn-sm btn-glass-dark" id="usar"><svg class="i" data-i="check"></svg>Usar sugestão</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+<script>
+  const num = v => parseFloat(String(v).replace(/\./g,'').replace(',','.')) || 0;
+  const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const custo = document.getElementById('custo'), margem = document.getElementById('margem'), out = document.getElementById('sugerido');
+  let sugerido = 0;
+  function calc(){
+    const c = num(custo.value), m = num(margem.value);
+    sugerido = (c > 0 && m < 100) ? c / (1 - m/100) : 0;
+    out.textContent = brl(sugerido);
+  }
+  custo.addEventListener('input', calc); margem.addEventListener('input', calc);
+  document.getElementById('usar').addEventListener('click', () => {
+    if (sugerido) document.getElementById('preco').value = sugerido.toFixed(2).replace('.',',');
+  });
+</script>
+</body>
+</html>

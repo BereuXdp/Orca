@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serviços · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+</head>
+<body data-page="servicos" data-title="Serviços">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Serviços <span class="pill-count">1</span></h1>
+        <p>Serviços reutilizáveis para montar propostas.</p>
+      </div>
+      <div class="actions">
+        <a href="servico-novo.html" class="btn btn-primary"><svg class="i" data-i="plus"></svg>Novo serviço</a>
+      </div>
+    </div>
+
+    <section class="card toolbar">
+      <div class="field grow"><label>Buscar serviços</label><div class="input-icon"><svg class="i" data-i="search"></svg><input></div></div>
+      <button class="btn btn-primary" style="height:42px"><svg class="i" data-i="search"></svg>Buscar</button>
+    </section>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Serviço</th><th>Status</th><th class="num-c">Preço</th><th class="num-c">Ações</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="item-cell"><div class="chip sm t-purple"><svg class="i" data-i="wrench"></svg></div><b>SUPORTE TÉCNICO</b></div></td>
+              <td><span class="badge green">Ativo</span></td>
+              <td class="num-c"><b>R$ 250,00</b></td>
+              <td class="num-c"><div class="mini-actions"><a href="servico-novo.html" class="mini"><svg class="i" data-i="edit"></svg>Editar</a><button class="mini danger"><svg class="i" data-i="trash"></svg>Excluir</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+</body>
+</html>

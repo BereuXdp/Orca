@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento #0002 · SUPORTE+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout A4 do PDF do orçamento — mesmo sistema visual do Orça Mais, sem efeitos de vidro (impressão) */
+  :root{
+    --fg:#151515; --muted:#667085; --muted-2:#98a2b3; --line:#ececec;
+    --primary:#C24100; --primary-2:#E85002; --primary-soft:#fdeee5; --primary-ink:#333333;
+    --success:#059669; --success-soft:#e3f6ee; --danger:#dc2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  @page{size:A4;margin:0}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:Poppins,system-ui,sans-serif;color:var(--fg);font-size:10pt;background:linear-gradient(160deg,#f9f9f9,#efefef);min-height:100vh}
+
+  /* Barra de ações (só na tela) */
+  .toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;background:rgba(255,255,255,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.8)}
+  .toolbar a,.toolbar button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;font:600 13px Poppins,sans-serif;border:1px solid rgba(0,0,0,.1);background:#fff;color:var(--fg);cursor:pointer;text-decoration:none}
+  .toolbar .primary{background:#E85002;color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(232,80,2,.3)}
+  .toolbar svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Folha */
+  .sheet{width:210mm;min-height:297mm;margin:28px auto;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.18);position:relative;display:flex;flex-direction:column;overflow:hidden}
+  .accent{height:6px;background:linear-gradient(90deg,#000000,#C10801 35%,#F16001 70%,#D9C3AB)}
+  .inner{padding:14mm 16mm 0;flex:1;display:flex;flex-direction:column}
+
+  /* Cabeçalho */
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{height:46px;display:block}
+  .logo .name{font-weight:700;font-size:12pt}
+  .doc{text-align:right}
+  .doc .type{font-size:8pt;font-weight:700;letter-spacing:.14em;color:var(--primary);text-transform:uppercase}
+  .doc h1{font-size:22pt;letter-spacing:-.02em;line-height:1.1;margin-top:3px}
+  .doc .meta{display:flex;justify-content:flex-end;gap:14px;margin-top:8px;color:var(--muted);font-size:8.5pt}
+  .doc .meta b{color:var(--fg);font-weight:600}
+  .status{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:999px;background:var(--success-soft);color:var(--success);font-weight:700;font-size:8pt}
+  .status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+
+  /* Partes */
+  .parties{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9mm}
+  .party{border-radius:12px;background:#fdf9f6;border:1px solid var(--line);padding:12px 14px}
+  .party h3{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:8px}
+  .party dl{display:grid;grid-template-columns:64px 1fr;gap:5px 10px;font-size:9pt}
+  .party dt{color:var(--muted)}
+  .party dd{font-weight:600;word-break:break-word}
+
+  /* Itens */
+  h2{font-size:10.5pt;margin:9mm 0 10px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(#F16001,#E85002)}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:9pt}
+  thead th{background:var(--primary-soft);color:var(--primary-ink);font-weight:700;font-size:8pt;text-align:left;padding:8px 10px}
+  thead th:first-child{border-radius:8px 0 0 8px}
+  thead th:last-child{border-radius:0 8px 8px 0}
+  tbody td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .r{text-align:right}
+  .c{text-align:center}
+  .item b{display:block;font-weight:600}
+  .item small{color:var(--muted);font-size:7.5pt}
+
+  /* Resumo */
+  .summary{display:flex;justify-content:flex-end;margin-top:12px}
+  .summary .box{width:78mm}
+  .sum-line{display:flex;justify-content:space-between;padding:4px 4px;font-size:9pt}
+  .sum-line span{color:var(--muted)}
+  .sum-line.minus b{color:var(--danger)}
+  .grand{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:12px 14px;border-radius:12px;background:#000;color:#fff}
+  .grand span{font-size:8.5pt;color:rgba(255,255,255,.75);font-weight:600}
+  .grand b{font-size:15pt;letter-spacing:-.01em;color:#E85002}
+
+  /* Observações */
+  .notes{border-radius:12px;border:1px dashed #ead9cc;padding:12px 14px;color:var(--muted);font-size:9pt}
+
+  /* Rodapé */
+  .foot{margin-top:auto;padding:8mm 0 9mm;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);font-size:7.5pt;color:var(--muted-2)}
+  .foot .made{display:flex;align-items:center;gap:6px}
+  .foot .om{width:14px;height:14px;border-radius:4px;background:#000;color:#E85002;font-size:6pt;font-weight:700;display:grid;place-items:center}
+
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none}
+    .sheet{margin:0;box-shadow:none;width:210mm;min-height:297mm;height:auto;overflow:visible}
+  }
+
+  /* Fotos dos itens e imagens anexadas */
+  .item .wrap{display:flex;align-items:center;gap:10px}
+  .item .ph{width:12mm;height:12mm;border-radius:6px;border:1px solid var(--line);background:#fff;flex:none;display:grid;place-items:center;overflow:hidden;color:var(--muted-2)}
+  .item .ph img{width:100%;height:100%;object-fit:contain}
+  .item .ph svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* Miniatura na linha e imagens grandes no fim */
+  .item .wrap{align-items:flex-start}
+  .item .txt{min-width:0}
+  .item .ph{width:13mm;height:13mm}
+  .item .ph .ph-ico{display:grid;place-items:center}
+  .item .ph img{display:block}
+  .item .ph img[hidden],.item .ph .ph-ico[hidden]{display:none}
+  tr.it{break-inside:avoid;page-break-inside:avoid}
+  .prod-imgs{display:flex;flex-direction:column;gap:10px}
+  .prod-imgs figure{margin:0;break-inside:avoid;page-break-inside:avoid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .prod-imgs img{display:block;width:100%;max-height:110mm;object-fit:contain;background:#fafafa}
+  .prod-imgs figcaption{padding:8px 12px;font-size:8.5pt;font-weight:600;border-top:1px solid var(--line)}
+  #prodImgs[hidden]{display:none}
+  .toolbar label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;font:600 13px Poppins,sans-serif;border:1px solid rgba(0,0,0,.1);background:#fff;cursor:pointer}
+  .toolbar input[type=file]{display:none}
+  .toolbar .sep{width:1px;height:24px;background:rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a href="javascript:history.back()"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</a>
+  <span class="sep"></span>
+  <span class="sep"></span>
+  <button class="primary" onclick="window.print()"><svg viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>Baixar / Imprimir PDF</button>
+</div>
+
+<article class="sheet">
+  <div class="accent"></div>
+  <div class="inner">
+    <header class="head">
+      <div class="logo">
+        <img src="https://suportemais.com/logo_full.png?v=14c0d8" alt="SUPORTE+" onerror="this.remove()">
+        <div class="name">SUPORTE+</div>
+      </div>
+      <div class="doc">
+        <h1>Orçamento <span id="quoteNo">#0002</span></h1>
+        <span class="status">Aprovado</span>
+        <div class="meta"><span>Emissão <b>10/12/2026</b></span><span>Validade <b>17/12/2026</b></span></div>
+      </div>
+    </header>
+
+    <section class="parties">
+      <div class="party">
+        <h3>Dados da empresa</h3>
+        <dl>
+          <dt>Empresa</dt><dd>SUPORTE+</dd>
+          <dt>Documento</dt><dd>52975632000174</dd>
+          <dt>E-mail</dt><dd>atendimento@suportemais.com</dd>
+        </dl>
+      </div>
+      <div class="party">
+        <h3>Dados do cliente</h3>
+        <dl>
+          <dt>Cliente</dt><dd>Gabriel Oliveira</dd>
+          <dt>Documento</dt><dd>63095153309</dd>
+          <dt>E-mail</dt><dd>gabrielods.ce@hotmail.com</dd>
+          <dt>Telefone</dt><dd>85996472283</dd>
+        </dl>
+      </div>
+    </section>
+
+    <h2>Itens</h2>
+    <table>
+      <thead><tr><th>Descrição</th><th class="c">Qtd</th><th class="r">Unit.</th><th class="r">Total</th></tr></thead>
+      <tbody>
+        <tr class="it" data-key="Monitor Gamer ASUS TUF 24.5&quot;, Full HD, 200HZ" data-photo="assets/produto-monitor.webp"><td class="item"><div class="wrap"><span class="ph"><span class="ph-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><img alt="" hidden></span><div class="txt"><b>Monitor Gamer ASUS TUF 24.5", Full HD, 200HZ</b></div></div></td><td class="c">1</td><td class="r">R$ 1.454,53</td><td class="r"><b>R$ 1.454,53</b></td></tr>
+        <tr class="it" data-key="SUPORTE TÉCNICO" data-photo=""><td class="item"><div class="wrap"><span class="ph"><span class="ph-ico"><svg viewBox="0 0 24 24"><path d="M14.5 4.5a4.5 4.5 0 0 0-5.6 5.6L3 16v5h5l5.9-5.9a4.5 4.5 0 0 0 5.6-5.6l-2.8 2.8-2.8-.7-.7-2.8z"/></svg></span><img alt="" hidden></span><div class="txt"><b>SUPORTE TÉCNICO</b></div></div></td><td class="c">1</td><td class="r">R$ 250,00</td><td class="r"><b>R$ 250,00</b></td></tr>
+      </tbody>
+    </table>
+
+    <div class="summary">
+      <div class="box">
+        <div class="sum-line"><span>Subtotal</span><b>R$ 1.704,53</b></div>
+        <div class="sum-line minus"><span>Desconto</span><b>- R$ 703,00</b></div>
+        <div class="grand"><span>Total do orçamento</span><b>R$ 1.001,53</b></div>
+      </div>
+    </div>
+
+    <h2>Observações</h2>
+    <div class="notes">Validade desta proposta: 17/12/2026.</div>
+
+    <section id="prodImgs" hidden>
+      <h2>Imagens dos produtos</h2>
+      <div class="prod-imgs" id="prodImgsList"></div>
+    </section>
+
+
+    <footer class="foot">
+      <span>atendimento@suportemais.com</span>
+      <span class="made"><span class="om">OM</span>Orça Mais · um produto DevMais</span>
+      <span>1/1</span>
+    </footer>
+  </div>
+</article>
+<script>
+  // Número do orçamento aleatório (fica o mesmo para este orçamento)
+  (function(){
+    let n = localStorage.getItem("orca.quoteNo");
+    if (!/^\d{6}$/.test(n || "")) { n = String(100000 + Math.floor(Math.random() * 900000)); localStorage.setItem("orca.quoteNo", n); }
+    document.getElementById("quoteNo").textContent = "#" + n;
+    document.title = "Orçamento #" + n + " · SUPORTE+";
+  })();
+
+  // Foto do produto (vem do cadastro): miniatura na linha e imagem grande no fim do PDF
+  (function(){
+    const esc = s => String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+    const rows = [...document.querySelectorAll("tr.it")];
+    function render(){
+      const big = [];
+      rows.forEach(tr => {
+        const src = tr.dataset.photo || "";
+        const img = tr.querySelector(".ph img"), ico = tr.querySelector(".ph-ico");
+        if (src) { if (img.getAttribute("src") !== src) img.src = src; img.hidden = false; ico.hidden = true; big.push({ src, name: tr.querySelector(".txt b").textContent }); }
+        else { img.removeAttribute("src"); img.hidden = true; ico.hidden = false; }
+      });
+      document.getElementById("prodImgsList").innerHTML = big.map(b => '<figure><img src="' + b.src + '" alt=""><figcaption>' + esc(b.name) + '</figcaption></figure>').join("");
+      document.getElementById("prodImgs").hidden = !big.length;
+    }
+    // Foto que não carrega: o item aparece com o ícone e fica fora das imagens grandes
+    rows.forEach(tr => {
+      if (!tr.dataset.photo) return;
+      const test = new Image();
+      test.onerror = () => { tr.dataset.photo = ""; render(); };
+      test.src = tr.dataset.photo;
+    });
+    render();
+  })();
+</script>
+</body>
+</html>

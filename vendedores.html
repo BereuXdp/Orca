@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendedores · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+</head>
+<body data-page="vendedores" data-title="Vendedores">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Equipe comercial</div>
+        <h1>Vendedores <span class="pill-count">2</span></h1>
+        <p>Acompanhe performance, conversão e carteira da equipe comercial.</p>
+      </div>
+      <div class="actions">
+        <a href="vendedor-novo.html" class="btn btn-primary"><svg class="i" data-i="userPlus"></svg>Adicionar vendedor</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-head" style="margin-bottom:6px">
+        <div><h2><svg class="i" data-i="search"></svg>Encontrar vendedores</h2></div>
+        <span class="badge purple plain"><svg class="i" data-i="shield" style="width:14px;height:14px"></svg>Financeiro/Admin</span>
+      </div>
+      <div class="toolbar" style="padding:12px 0 0">
+        <div class="field grow"><label>Buscar</label><div class="input-icon"><svg class="i" data-i="search"></svg><input></div></div>
+        <div class="field"><label>Status</label><select><option>Todos</option><option>Ativos</option><option>Inativos</option></select></div>
+        <button class="btn btn-primary" style="height:42px"><svg class="i" data-i="filter"></svg>Aplicar</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vendedor</th><th class="num-c">Total vendido</th><th class="num-c">Orçamentos</th><th class="num-c">Conversão</th><th class="num-c">Ticket médio</th><th>Status</th><th class="num-c">Ações</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="person"><div class="avatar sm">D</div><div>Daniel Roberto Marques de Melo<small>danielroberto@suportemais.com · 85996743000</small></div></div></td>
+              <td class="num-c"><b>R$ 1.001,53</b></td>
+              <td class="num-c">1</td>
+              <td class="num-c"><span class="badge green plain">100,0%</span></td>
+              <td class="num-c">R$ 1.001,53</td>
+              <td><span class="badge green">Ativo</span></td>
+              <td class="num-c"><div class="mini-actions"><button class="mini neutral"><svg class="i" data-i="power"></svg>Desativar</button><button class="mini danger"><svg class="i" data-i="trash"></svg>Excluir</button></div></td>
+            </tr>
+            <tr>
+              <td><div class="person"><div class="avatar sm">T</div><div>Tarcisio<small>tarcisio@suportemais.com · 85986693377</small></div></div></td>
+              <td class="num-c"><b>R$ 1.704,53</b></td>
+              <td class="num-c">1</td>
+              <td class="num-c"><span class="badge green plain">100,0%</span></td>
+              <td class="num-c">R$ 1.704,53</td>
+              <td><span class="badge green">Ativo</span></td>
+              <td class="num-c"><div class="mini-actions"><button class="mini neutral"><svg class="i" data-i="power"></svg>Desativar</button><button class="mini danger"><svg class="i" data-i="trash"></svg>Excluir</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+</body>
+</html>

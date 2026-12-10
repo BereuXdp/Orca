@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiais e estoque · Orça Mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orca.css">
+<style>
+  .kpis.k4{margin-top:20px}
+  .kpi.alert .val{color:var(--danger)}
+  .add-form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .add-form .f{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#646464}
+  .add-form .f.grow{flex:1;min-width:220px}
+  .add-form .f.sm input{width:110px}
+  .stepper-q{display:inline-flex;align-items:center;border:1px solid #e6e6e6;border-radius:10px;overflow:hidden;background:#fff}
+  .stepper-q button{width:30px;height:32px;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;color:#333}
+  .stepper-q button:hover{background:#f4f4f4}
+  .stepper-q button svg.i{width:14px;height:14px}
+  .stepper-q input{width:54px;height:32px;border:0;border-left:1px solid #f1f1f1;border-right:1px solid #f1f1f1;text-align:center;font:600 13px Poppins,sans-serif;outline:0}
+  .min-in{width:64px;height:32px;border:1px solid #e6e6e6;border-radius:10px;text-align:center;font:13px Poppins,sans-serif;outline:0}
+  .lvl{width:110px;height:6px;border-radius:999px;background:#f1f1f1;overflow:hidden}
+  .lvl span{display:block;height:100%;background:var(--success)}
+  .lvl.low span{background:var(--danger)}
+  .rm{width:32px;height:32px;border-radius:9px;border:1px solid #ececec;background:#fff;display:grid;place-items:center;cursor:pointer;color:#8a8a8a}
+  .rm:hover{color:var(--danger);border-color:var(--danger)}
+  .rm svg.i{width:15px;height:15px}
+  .mat td{vertical-align:middle}
+</style>
+</head>
+<body data-page="producao" data-sub="materiais" data-title="Fábrica">
+<div class="app">
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Materiais e estoque</h1>
+        <p>Matérias-primas usadas na produção. "Reservado" é o que as OS em produção ainda vão usar.</p>
+      </div>
+    </div>
+
+    <section class="kpis k4" id="kpis"></section>
+
+    <section class="card" style="margin-top:20px">
+      <div class="card-head"><div><h2>Adicionar material</h2></div></div>
+      <form class="add-form" id="addForm">
+        <label class="f grow">Nome<input class="fab-input" id="nName" required placeholder="Ex.: Tecido preto, Parafuso M6"></label>
+        <label class="f sm">Unidade<input class="fab-input" id="nUnit" required value="un" placeholder="un, m, kg"></label>
+        <label class="f sm">Estoque<input class="fab-input" id="nStock" type="number" min="0" step="any" required value="0"></label>
+        <label class="f sm">Mínimo<input class="fab-input" id="nMin" type="number" min="0" step="any" required value="0"></label>
+        <button class="btn btn-primary" style="height:42px"><svg class="i" data-i="plus"></svg>Adicionar</button>
+      </form>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <div class="table-wrap">
+        <table class="mat">
+          <thead><tr><th>Material</th><th>Estoque</th><th>Mínimo</th><th>Reservado p/ OS</th><th>Situação</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="assets/orca.js"></script>
+<script src="assets/producao.js"></script>
+<script>
+(function(){
+  const P = Producao, S = P.load(); P.save(S);
+  const $ = id => document.getElementById(id);
+  const num = v => Math.max(0, Number(String(v).replace(',', '.')) || 0);
+
+  function status(m, need){
+    if (need > m.stock) return { c: 'red', t: 'Falta ' + (need - m.stock) + ' ' + m.unit };
+    if (m.stock <= m.min) return { c: 'amber', t: 'Estoque baixo' };
+    return { c: 'green', t: 'OK' };
+  }
+
+  function render(){
+    const needs = P.openNeeds(S);
+    const low = S.materials.filter(m => m.stock <= m.min).length;
+    const miss = S.materials.filter(m => (needs[m.id] || 0) > m.stock).length;
+    const kpi = (icon, label, val, cls) => `<div class="kpi compact ${cls || ''}"><div class="chip"><svg class="i" data-i="${icon}"></svg></div><div><div class="lbl">${label}</div><div class="val">${val}</div></div></div>`;
+    $('kpis').innerHTML = kpi('layers', 'Materiais', S.materials.length, 'dark') + kpi('alert', 'Estoque baixo', low, low ? 'alert' : '') +
+      kpi('ban', 'Faltando para OS', miss, miss ? 'alert' : '') + kpi('factory', 'OS em produção', P.ORDERS.filter(o => P.OPEN.includes(S.orders[o.id].stage)).length);
+
+    $('rows').innerHTML = S.materials.length ? S.materials.map(m => {
+      const need = needs[m.id] || 0, st = status(m, need);
+      return `<tr>
+        <td><b>${P.esc(m.name)}</b><span class="cell-sub">Unidade: ${P.esc(m.unit)}</span></td>
+        <td><div class="stepper-q"><button data-step="-1" data-id="${m.id}" aria-label="Diminuir estoque"><svg class="i" data-i="minus"></svg></button><input value="${m.stock}" data-stock="${m.id}" inputmode="decimal" aria-label="Estoque de ${P.esc(m.name)}"><button data-step="1" data-id="${m.id}" aria-label="Aumentar estoque"><svg class="i" data-i="plus"></svg></button></div></td>
+        <td><input class="min-in" value="${m.min}" data-min="${m.id}" inputmode="decimal" aria-label="Mínimo de ${P.esc(m.name)}"></td>
+        <td>${need ? `<b>${need}</b> ${P.esc(m.unit)}` : '<span class="cell-sub">—</span>'}</td>
+        <td><div style="display:flex;align-items:center;gap:10px"><div class="lvl${st.c !== 'green' ? ' low' : ''}"><span style="width:${Math.min(100, m.stock / Math.max(1, m.min * 2) * 100)}%"></span></div><span class="badge ${st.c}">${st.t}</span></div></td>
+        <td class="num-c"><button class="rm" data-rm="${m.id}" aria-label="Remover ${P.esc(m.name)}"><svg class="i" data-i="trash"></svg></button></td>
+      </tr>`;
+    }).join('') : '<tr><td colspan="6"><div class="fab-empty">Nenhum material cadastrado.</div></td></tr>';
+    Orca.paintIcons(document.querySelector('main'));
+  }
+
+  const find = id => S.materials.find(x => x.id === id);
+  $('rows').addEventListener('click', e => {
+    const step = e.target.closest('[data-step]');
+    if (step) { const m = find(step.dataset.id); m.stock = Math.max(0, m.stock + Number(step.dataset.step)); P.save(S); render(); return; }
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { const m = find(rm.dataset.rm); if (confirm('Remover ' + m.name + '?')) { S.materials = S.materials.filter(x => x !== m); P.save(S); render(); } }
+  });
+  $('rows').addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.stock) { find(t.dataset.stock).stock = num(t.value); P.save(S); render(); }
+    if (t.dataset.min) { find(t.dataset.min).min = num(t.value); P.save(S); render(); }
+  });
+  $('addForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('nName').value.trim(); if (!name) return;
+    S.materials.push({ id: P.uid('m'), name, unit: $('nUnit').value.trim() || 'un', stock: num($('nStock').value), min: num($('nMin').value) });
+    P.save(S); e.target.reset(); $('nUnit').value = 'un'; $('nStock').value = 0; $('nMin').value = 0; $('nName').focus(); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
