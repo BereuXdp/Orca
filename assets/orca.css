@@ -780,3 +780,58 @@ tbody tr.link-row:hover td{background:#fdf6f1}
 .side-dm{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;font-size:11.5px;color:#8a8a8a;text-decoration:none;transition:color .2s}
 .side-dm .dm-logo{height:12px;width:47px;flex:none;color:#fff;display:block}
 .side-dm:hover{color:#0ae087}
+
+/* =========================================================
+   Celular com cara de aplicativo
+   ========================================================= */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.tabbar{display:none}
+button,a,[role="button"],summary,label{touch-action:manipulation}
+button,.btn,.tabbar a,.tabbar button,.tabs a,.nav a,.icon-btn,.mini,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (pointer:coarse){input,textarea,select{font-size:16px!important}}
+
+@media (max-width:900px){
+  html,body{overscroll-behavior:none}
+  body{background:#f4f4f4}
+  .orbs{display:none}
+  main{padding:0 14px calc(96px + env(safe-area-inset-bottom,0px));min-height:100dvh;animation:appIn .22s cubic-bezier(.2,.8,.2,1)}
+  @keyframes appIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* topo de aplicativo: colado no alto, sem cartão */
+  .topbar{position:sticky;top:0;z-index:60;margin:0 -14px 6px;border-radius:0!important;border:0!important;border-bottom:1px solid rgba(0,0,0,.06)!important;box-shadow:none!important;background:rgba(244,244,244,.86)!important;-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px!important;min-height:56px;gap:6px}
+  .menu-btn{display:none!important}
+  .crumb{margin-right:auto;min-width:0}
+  .crumb b{font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .icon-btn{background:transparent;border:0;box-shadow:none;width:40px;height:40px}
+  .app-back{margin-left:-6px;color:var(--fg)}
+  .app-back svg.i{width:24px;height:24px}
+  body.has-back main a.back{display:none}
+  .page-head{padding-top:6px}
+
+  /* barra de abas */
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;z-index:120;left:0;right:0;bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);border-top:1px solid rgba(0,0,0,.07)}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 2px;color:#8a8a8a;background:none;border:0;font:inherit;text-decoration:none;transition:color .15s,transform .1s}
+  .tabbar svg.i{width:23px;height:23px}
+  .tabbar small{font-size:10.5px;font-weight:600;letter-spacing:.01em}
+  .tabbar .on{color:var(--primary,#E85002)}
+  .tabbar a:active,.tabbar button:active{transform:scale(.92)}
+  .tabbar .tab-new{padding:0}
+  .tabbar .tab-new span{display:grid;place-items:center;width:52px;height:52px;margin-top:-22px;border-radius:18px;background:#151515;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.22),0 0 0 5px #f4f4f4}
+  .tabbar .tab-new.on span{background:var(--primary,#E85002)}
+  .tabbar .tab-new svg.i{width:26px;height:26px}
+  body.nav-open .tabbar{visibility:hidden}
+
+  /* respostas ao toque */
+  .btn:active,.icon-btn:active,.mini:active{transform:scale(.97)}
+  table.rt tr.link-row:active{transform:scale(.985);transition:transform .1s}
+  .card{border-radius:20px}
+  .toasts{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+
+  /* gaveta "Mais" vira painel de app */
+  .sidebar{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .sheet-scroll,.board,.table-wrap{overscroll-behavior:contain}
+}
+@media (max-width:900px){
+  /* a gaveta precisa ficar acima da sombra: a .app não pode criar camada própria */
+  .app{z-index:auto!important;position:static!important}
+}

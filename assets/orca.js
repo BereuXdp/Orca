@@ -200,6 +200,28 @@
     if (e.ctrlKey || e.metaKey) window.open(tr.dataset.href, "_blank");
     else location.href = tr.dataset.href;
   });
+  // Celular: barra de abas embaixo, como aplicativo
+  if (app && main) {
+    const TABS = fabrica
+      ? [['fab:dashboard','Início','home','fabrica-dashboard.html'],['fab:quadro','Quadro','kanban','fabrica.html'],['fab:lista','Lista','note','fabrica-lista.html'],['fab:agenda','Agenda','calendar','fabrica-agenda.html']]
+      : [['dashboard','Início','home','dashboard.html'],['orcamentos','Orçamentos','file','orcamentos.html'],['novo','Novo','plus','orcamento-novo.html'],['vendas','Vendas','cart','vendas.html']];
+    const cur = subId || page;
+    const inTabs = TABS.some(([id]) => id === cur) || (!fabrica && location.pathname.endsWith('orcamento-novo.html'));
+    const tabHtml = TABS.map(([id, label, icon, href]) => {
+      const on = id === cur || (id === 'novo' && location.pathname.endsWith('orcamento-novo.html'));
+      return id === 'novo'
+        ? `<a href="${href}" class="tab-new${on ? ' on' : ''}" aria-label="Novo orçamento"><span><svg class="i" data-i="plus"></svg></span></a>`
+        : `<a href="${href}"${on ? ' class="on" aria-current="page"' : ''}><svg class="i" data-i="${icon}"></svg><small>${label}</small></a>`;
+    }).join('');
+    document.body.insertAdjacentHTML('beforeend', `<nav class="tabbar" aria-label="Navegação principal">${tabHtml}<button type="button" id="tabMore"${inTabs ? '' : ' class="on"'} aria-label="Mais opções" aria-controls="sidebar"><svg class="i" data-i="menu"></svg><small>Mais</small></button></nav>`);
+    // Telas de detalhe e cadastro: seta de voltar no topo
+    const backA = [...main.querySelectorAll('a')].find(a => /^←/.test(a.textContent.trim()) || a.classList.contains('back') || /^voltar$/i.test(a.textContent.trim()));
+    if (backA) {
+      main.querySelector('.topbar').insertAdjacentHTML('afterbegin', `<a class="icon-btn app-back" href="${backA.getAttribute('href')}" aria-label="Voltar"><svg class="i" data-i="chevLeft"></svg></a>`);
+      document.body.classList.add('has-back');
+    }
+  }
+
   // Celular: menu lateral vira gaveta
   const menuBtn = document.getElementById('menuBtn'), sidebar = document.getElementById('sidebar');
   if (menuBtn && sidebar) {
@@ -212,6 +234,7 @@
       if (open) sidebar.querySelector('a, button')?.focus();
     };
     menuBtn.addEventListener('click', () => setNav(true));
+    document.getElementById('tabMore')?.addEventListener('click', () => setNav(true));
     document.getElementById('sideClose').addEventListener('click', () => { setNav(false); menuBtn.focus(); });
     shade.addEventListener('click', () => setNav(false));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); menuBtn.focus(); } });
