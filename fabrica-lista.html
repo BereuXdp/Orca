@@ -66,6 +66,7 @@
 </div>
 <script src="assets/orca.js"></script>
 <script src="assets/producao.js"></script>
+<script src="assets/os-drawer.js"></script>
 <script>
 (function(){
   const P = Producao, S = P.load(); P.save(S);
@@ -107,9 +108,11 @@
   }
 
   $('rows').addEventListener('change', e => { const sel = e.target.closest('.stage-sel'); if (sel) { P.move(S, sel.dataset.id, sel.value); render(); } });
-  // O clique na linha (tr.link-row[data-href]) é tratado pelo orca.js
+  // O clique na linha abre os detalhes da OS aqui mesmo (assets/os-drawer.js)
   ['q', 'fStage', 'fOwner', 'fDue'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : 'change', render));
   render();
+  OSDrawer.live = true;
+  window.addEventListener('producao:change', () => { const n = P.load(); Object.assign(S, n); render(); });
 })();
 </script>
 </body>

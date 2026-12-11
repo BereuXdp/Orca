@@ -25,6 +25,7 @@
   .preview-bar{flex:1;height:42px;border-radius:12px;background:var(--grad);box-shadow:0 8px 18px rgba(232,80,2,.25)}
   .invite-link{max-width:280px;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:12.5px}
   @media (max-width:1180px){.settings{grid-template-columns:1fr}.settings .side-tabs{flex-direction:row;flex-wrap:wrap}}
+  #empresa,#aparencia,#pagamentos,#usuarios{scroll-margin-top:96px}
 </style>
 </head>
 <body data-page="configuracoes" data-title="Configurações">
@@ -45,8 +46,8 @@
       <nav class="glass side-tabs sticky">
         <a href="#empresa" class="active"><svg class="i" data-i="building"></svg>Empresa</a>
         <a href="#aparencia"><svg class="i" data-i="palette"></svg>Aparência</a>
-        <a href="#usuarios"><svg class="i" data-i="users"></svg>Usuários</a>
         <a href="#pagamentos"><svg class="i" data-i="card"></svg>Pagamentos</a>
+        <a href="#usuarios"><svg class="i" data-i="users"></svg>Usuários</a>
       </nav>
 
       <div class="col">
@@ -165,10 +166,32 @@
 <script>
   // Destaca a aba da seção visível
   const tabs = [...document.querySelectorAll('.side-tabs a')];
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-30% 0px -60% 0px' });
-  ['empresa','aparencia','pagamentos','usuarios'].forEach(id => io.observe(document.getElementById(id)));
+  const ids = ['empresa', 'aparencia', 'pagamentos', 'usuarios'];
+  const secs = ids.map(id => document.getElementById(id));
+  const setActive = id => tabs.forEach(t => {
+    const on = t.getAttribute('href') === '#' + id;
+    t.classList.toggle('active', on);
+    if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+  });
+  let lock = 0;
+  // Clique: vai para a seção certa (descontando o topo fixo) e marca a aba clicada
+  tabs.forEach(t => t.addEventListener('click', e => {
+    e.preventDefault();
+    const id = t.getAttribute('href').slice(1), el = document.getElementById(id);
+    setActive(id); lock = Date.now() + 1000;
+    scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 96), behavior: 'smooth' });
+    history.replaceState(null, '', '#' + id);
+  }));
+  // Rolagem: a aba ativa é a última seção cujo topo já passou da linha de leitura
+  function onScroll() {
+    if (Date.now() < lock) return;
+    let cur = ids[0];
+    secs.forEach((el, i) => { if (el.getBoundingClientRect().top <= 140) cur = ids[i]; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = ids[ids.length - 1];
+    setActive(cur);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  if (location.hash && ids.includes(location.hash.slice(1))) setActive(location.hash.slice(1));
 </script>
 </body>
 </html>

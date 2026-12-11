@@ -55,6 +55,7 @@
 </div>
 <script src="assets/orca.js"></script>
 <script src="assets/producao.js"></script>
+<script src="assets/os-drawer.js"></script>
 <script>
 (function(){
   const P = Producao, S = P.load(); P.save(S);
@@ -75,6 +76,8 @@
     Orca.paintIcons($('team'));
   }
   render();
+  OSDrawer.live = true;
+  window.addEventListener('producao:change', () => { const n = P.load(); Object.assign(S, n); render(); });
 })();
 </script>
 </body>

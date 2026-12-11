@@ -40,6 +40,7 @@
   if (new URLSearchParams(location.search).get('perfil') === 'fabrica') localStorage.setItem(ACC_KEY, 'fabrica');
   const account = ACCOUNTS.find(a => a.id === localStorage.getItem(ACC_KEY)) || ACCOUNTS[0];
   const fabrica = account.perfil === 'fabrica';
+  if (fabrica) document.body.classList.add('perfil-fabrica');
   document.body.classList.add('perfil-' + account.perfil);
   const pageId = document.body.dataset.page || '';
   const subId = document.body.dataset.sub ? 'fab:' + document.body.dataset.sub : '';
