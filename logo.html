@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçandoo · Logo tipográfica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Sora:wght@700&family=Outfit:wght@300;800&family=Unbounded:wght@700&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--or:#E85002;--ink:#111;--muted:#646464}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Poppins,sans-serif;background:#f4f4f4;color:var(--ink);padding:48px 40px 80px}
+  .wrap{max-width:1240px;margin:0 auto}
+  header.top{margin-bottom:36px}
+  header.top small{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+  header.top h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0}
+  header.top p{color:var(--muted);max-width:720px;line-height:1.6}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .prop{background:#fff;border:1px solid #e6e6e6;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px}
+  .prop .meta{display:flex;align-items:baseline;gap:10px}
+  .prop .num{font-size:12px;font-weight:600;color:var(--or)}
+  .prop h2{font-size:17px;font-weight:600}
+  .prop .font{margin-left:auto;font-size:12px;color:#8a8a8a}
+  .prop p{font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:-8px}
+
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .panel{border-radius:16px;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .panel.light{background:#f7f6f4;color:#111}
+  .panel.dark{background:#111;color:#f9f9f9}
+  .panel .mark{font-size:44px;line-height:1;white-space:nowrap}
+
+  .sizes{display:flex;align-items:center;gap:14px;padding-top:4px}
+  .sizes .lbl{font-size:12px;color:#8a8a8a;margin-right:auto}
+  .ico{background:#111;color:#f9f9f9;display:flex;align-items:center;justify-content:center;line-height:1;overflow:hidden}
+  .ico.s64{width:64px;height:64px;border-radius:16px;font-size:40px}
+  .ico.s32{width:32px;height:32px;border-radius:8px;font-size:20px}
+  .ico.s16{width:16px;height:16px;border-radius:4px;font-size:10px}
+  .inline{font-size:15px;white-space:nowrap}
+
+  .o{color:var(--or)}
+
+  /* 01 · Ponto final */
+  .f1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.055em}
+  /* 02 · Cedilha laranja */
+  .f2{font-family:Sora,sans-serif;font-weight:700;letter-spacing:-.04em}
+  /* 03 · Dois pesos */
+  .f3{font-family:Outfit,sans-serif;letter-spacing:-.035em}
+  .f3 b{font-weight:800}
+  .f3 i{font-style:normal;font-weight:300;color:var(--or)}
+  /* 04 · Largo */
+  .f4{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:.01em;text-transform:uppercase}
+  .panel .mark.f4{font-size:34px}
+  /* 05 · Serifa */
+  .f5{font-family:Fraunces,serif;font-style:italic;font-weight:600;letter-spacing:-.02em}
+  .panel .mark.f5{font-size:50px}
+  /* 06 · oo ligado */
+  .f6{font-family:Poppins,sans-serif;font-weight:800;letter-spacing:-.045em}
+  .f6 .oo{color:var(--or);letter-spacing:-.16em;margin-right:.16em}
+  .f6 .oo span{mix-blend-mode:normal}
+
+  @media (max-width:900px){.grid{grid-template-columns:1fr}.panels{grid-template-columns:1fr}body{padding:28px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <small>Rodada 4 · só tipografia</small>
+    <h1>Orçandoo, só com letras</h1>
+    <p>Sem símbolo: o próprio nome é a marca. Cada proposta tem um detalhe que só ela tem, para ficar reconhecível. O ícone de app e o favicon usam uma letra da própria palavra, na mesma fonte.</p>
+  </header>
+
+  <div class="grid">
+
+    <article class="prop">
+      <div class="meta"><span class="num">01</span><h2>Ponto final</h2><span class="font">Bricolage Grotesque</span></div>
+      <p>Grossa e bem apertada, com um ponto laranja no fim: orçamento feito, ponto final. Conversa com o "Orça Mais." que já existe.</p>
+      <div class="panels">
+        <div class="panel light"><span class="mark f1">orçandoo<span class="o">.</span></span></div>
+        <div class="panel dark"><span class="mark f1">orçandoo<span class="o">.</span></span></div>
+      </div>
+      <div class="sizes"><span class="lbl">Ícone e favicon</span>
+        <span class="ico s64 f1">o<span class="o">.</span></span><span class="ico s32 f1">o<span class="o">.</span></span><span class="ico s16 f1">o<span class="o">.</span></span>
+        <span class="inline f1">orçandoo<span class="o">.</span></span>
+      </div>
+    </article>
+
+    <article class="prop">
+      <div class="meta"><span class="num">02</span><h2>Cedilha laranja</h2><span class="font">Sora</span></div>
+      <p>O "ç" é a letra que o nome tem e quase nenhuma marca tem. Ele fica em laranja e vira o detalhe da marca, sozinho no ícone.</p>
+      <div class="panels">
+        <div class="panel light"><span class="mark f2">or<span class="o">ç</span>andoo</span></div>
+        <div class="panel dark"><span class="mark f2">or<span class="o">ç</span>andoo</span></div>
+      </div>
+      <div class="sizes"><span class="lbl">Ícone e favicon</span>
+        <span class="ico s64 f2"><span class="o">ç</span></span><span class="ico s32 f2"><span class="o">ç</span></span><span class="ico s16 f2"><span class="o">ç</span></span>
+        <span class="inline f2">or<span class="o">ç</span>andoo</span>
+      </div>
+    </article>
+
+    <article class="prop">
+      <div class="meta"><span class="num">03</span><h2>Dois pesos</h2><span class="font">Outfit</span></div>
+      <p>"orçan" pesado e "doo" fino em laranja. O contraste dá ritmo e destaca o "doo", o "fazendo" do nome.</p>
+      <div class="panels">
+        <div class="panel light"><span class="mark f3"><b>orçan</b><i>doo</i></span></div>
+        <div class="panel dark"><span class="mark f3"><b>orçan</b><i>doo</i></span></div>
+      </div>
+      <div class="sizes"><span class="lbl">Ícone e favicon</span>
+        <span class="ico s64 f3"><b>o</b><i>d</i></span><span class="ico s32 f3"><b>o</b><i>d</i></span><span class="ico s16 f3"><b>o</b></span>
+        <span class="inline f3"><b>orçan</b><i>doo</i></span>
+      </div>
+    </article>
+
+    <article class="prop">
+      <div class="meta"><span class="num">04</span><h2>Largo</h2><span class="font">Unbounded</span></div>
+      <p>Maiúsculas largas e firmes, com o "OO" em laranja. É a mais forte e "de empresa", boa em fachada, uniforme e assinatura.</p>
+      <div class="panels">
+        <div class="panel light"><span class="mark f4">ORÇAND<span class="o">OO</span></span></div>
+        <div class="panel dark"><span class="mark f4">ORÇAND<span class="o">OO</span></span></div>
+      </div>
+      <div class="sizes"><span class="lbl">Ícone e favicon</span>
+        <span class="ico s64 f4" style="font-size:30px"><span class="o">OO</span></span><span class="ico s32 f4" style="font-size:13px"><span class="o">OO</span></span><span class="ico s16 f4" style="font-size:9px"><span class="o">O</span></span>
+        <span class="inline f4" style="font-size:13px">ORÇAND<span class="o">OO</span></span>
+      </div>
+    </article>
+
+    <article class="prop">
+      <div class="meta"><span class="num">05</span><h2>Serifa</h2><span class="font">Fraunces itálico</span></div>
+      <p>Serifa itálica com curvas suaves e o "ç" em laranja. Passa um ar mais premium, de proposta caprichada, diferente dos outros sistemas.</p>
+      <div class="panels">
+        <div class="panel light"><span class="mark f5">Or<span class="o">ç</span>andoo</span></div>
+        <div class="panel dark"><span class="mark f5">Or<span class="o">ç</span>andoo</span></div>
+      </div>
+      <div class="sizes"><span class="lbl">Ícone e favicon</span>
+        <span class="ico s64 f5" style="font-size:44px">O<span class="o">ç</span></span><span class="ico s32 f5" style="font-size:20px"><span class="o">ç</span></span><span class="ico s16 f5" style="font-size:12px"><span class="o">ç</span></span>
+        <span class="inline f5" style="font-size:18px">Or<span class="o">ç</span>andoo</span>
+      </div>
+    </article>
+
+    <article class="prop">
+      <div class="meta"><span class="num">06</span><h2>oo ligado</h2><span class="font">Poppins</span></div>
+      <p>A fonte atual do sistema, só que com os dois "o" laranja encostados, como um elo. Muda pouco o que já existe e ganha um detalhe próprio.</p>
+      <div class="panels">
+        <div class="panel light"><span class="mark f6">orçand<span class="oo">oo</span></span></div>
+        <div class="panel dark"><span class="mark f6">orçand<span class="oo">oo</span></span></div>
+      </div>
+      <div class="sizes"><span class="lbl">Ícone e favicon</span>
+        <span class="ico s64 f6" style="font-size:34px"><span class="oo" style="margin-right:0">oo</span></span><span class="ico s32 f6" style="font-size:17px"><span class="oo" style="margin-right:0">oo</span></span><span class="ico s16 f6" style="font-size:9px"><span class="oo" style="margin-right:0">oo</span></span>
+        <span class="inline f6">orçand<span class="oo">oo</span></span>
+      </div>
+    </article>
+
+  </div>
+</div>
+</body>
+</html>

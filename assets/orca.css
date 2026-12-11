@@ -1,5 +1,5 @@
 /* =========================================================
-   Orça Mais — Design system (glass)
+   Orçandoo — Design system (glass)
    Cores oficiais do produto + camada de vidro
    ========================================================= */
 :root{
@@ -686,3 +686,92 @@ tbody tr.link-row:hover td{background:#fdf6f1}
 .lv-ev small.t{flex:none}
 .lv-ok{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--success);padding:4px 0}
 .lv-ok svg.i{width:15px;height:15px}
+
+/* =========================================================
+   Celular e tablet
+   ========================================================= */
+.menu-btn,.side-close,.nav-shade{display:none}
+
+@media (max-width:900px){
+  /* layout em uma coluna, menu vira gaveta */
+  .app{display:block;padding:0}
+  main{padding:12px 14px 28px;gap:16px}
+  .sidebar{display:flex!important;position:fixed;z-index:200;top:0;left:0;bottom:0;width:min(300px,86vw);height:100dvh;border-radius:0 22px 22px 0;overflow-y:auto;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding-top:20px}
+  body.nav-open .sidebar{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.3)}
+  .nav-shade{display:block;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+  body.nav-open .nav-shade{opacity:1;pointer-events:auto}
+  body.nav-open{overflow:hidden}
+  .side-close{display:grid;position:absolute;top:14px;right:14px;background:rgba(255,255,255,.08);color:#fff;border:0}
+  .menu-btn{display:grid;flex:none}
+  .topbar{position:sticky;top:8px;z-index:60;padding:8px 10px;gap:10px}
+  .crumb small{display:none}
+
+  /* grades e filtros */
+  .grid,.grid-2,.grid-even,.fab-grid,.form-grid,.form-grid.g3,.kv,.catalog{grid-template-columns:1fr!important}
+  .filters{grid-template-columns:1fr 1fr!important}
+  .filters>*:last-child{grid-column:1/-1}
+  .toolbar .field{min-width:0;flex:1 1 100%}
+  .kpis,.kpis.k4{grid-template-columns:repeat(2,1fr)!important}
+  .sticky{position:static!important}
+  .page-head{align-items:flex-start}
+  .page-head h1{font-size:22px}
+  .page-head>div:last-child{display:flex;flex-wrap:wrap;gap:8px}
+  .card{min-width:0}
+  .tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs>*{flex:none}
+}
+
+@media (max-width:640px){
+  .filters{grid-template-columns:1fr!important}
+  .kpis,.kpis.k4{gap:10px}
+  .kpi{padding:14px!important}
+  .page-head .btn{flex:1 1 auto;justify-content:center}
+
+  /* tabelas viram cards */
+  .table-wrap{overflow:visible}
+  table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+  table.rt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.rt tr{background:#fff;border:1px solid var(--hairline,#e8e8e8);border-radius:16px;padding:6px 14px;margin:0 0 10px}
+  table.rt tr:last-child{margin-bottom:0}
+  table.rt td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0!important;border:0!important;border-bottom:1px solid #f1f1f1!important;text-align:right;white-space:normal!important;min-width:0}
+  table.rt td:last-child{border-bottom:0!important}
+  table.rt td[data-label]::before{content:attr(data-label);flex:none;max-width:45%;font-size:11.5px;font-weight:600;color:var(--muted,#8a8a8a);text-align:left;text-transform:none}
+  table.rt td[data-label=""]::before,table.rt td:not([data-label])::before{content:none}
+  table.rt td:not([data-label]),table.rt td[data-label=""]{justify-content:flex-end}
+  table.rt td>*{min-width:0}
+  table.rt tbody tr:hover td{background:transparent!important}
+  table.rt tfoot{display:block}
+  table.rt tfoot tr{display:flex;justify-content:space-between;border:0;padding:8px 4px}
+}
+.filters-toggle{display:none}
+@media (max-width:900px){
+  .filters-toggle{display:flex;width:100%;justify-content:center;background:#fff}
+  .filters-toggle .chev{margin-left:auto;transition:transform .2s}
+  .filters-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .filters-toggle svg.i{width:16px;height:16px}
+  .collapsible:not(.open){display:none!important}
+}
+@media (max-width:900px){
+  /* quadro da fábrica: uma coluna por tela, com encaixe ao rolar */
+  .board{grid-template-columns:repeat(6,82%)!important;scroll-snap-type:x mandatory;margin-left:-14px;margin-right:-14px;padding:0 14px 10px;scroll-padding:0 14px}
+  .board>.col-k{scroll-snap-align:start;min-height:300px}
+}
+@media (max-width:640px){
+  .card-head{flex-wrap:wrap;gap:10px}
+  .card-head>.btn,.card-head>a.btn{margin-left:auto}
+  .card-head>.step-head{flex:1 1 100%}
+}
+
+/* Logo Orçandoo (mesmo da landing) */
+.wordmark,.side-brand .brand-name.wordmark{font-family:'Bricolage Grotesque',Poppins,sans-serif;font-weight:800;letter-spacing:-.055em;line-height:1}
+.side-brand .brand-name.wordmark{font-size:30px}
+.wordmark .brand-dot{color:var(--primary,#E85002)}
+
+/* Avisos rápidos (toast) */
+.toasts{position:fixed;z-index:400;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{display:flex;align-items:center;gap:9px;background:#151515;color:#fff;font-size:13.5px;font-weight:500;padding:11px 16px 11px 13px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:toastIn .25s cubic-bezier(.2,.8,.2,1)}
+.toast svg.i{width:17px;height:17px;color:#E85002;flex:none}
+.toast.warn svg.i{color:#f5b400}
+.toast.out{opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

@@ -4,10 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orçamento #0002 · SUPORTE+</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Crect%20width%3D'100'%20height%3D'100'%20rx%3D'24'%20fill%3D'%23fff'%2F%3E%3Cg%20transform%3D'translate(6%204)%20scale(.86)'%3E%3Cdefs%3E%3Cmask%20id%3D'm'%3E%3Crect%20width%3D'100'%20height%3D'100'%20fill%3D'%23fff'%2F%3E%3Ccircle%20cx%3D'72'%20cy%3D'73'%20r%3D'17.5'%20fill%3D'%23000'%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cpath%20d%3D'M48%2012C27.5%2012%2013%2026.8%2013%2046s14.5%2034%2035%2034%2035-14.8%2035-34S68.5%2012%2048%2012zm0%2018c-9.6%200-16%207-16%2016s6.4%2016%2016%2016%2016-7%2016-16-6.4-16-16-16z'%20fill%3D'%23000'%20fill-rule%3D'evenodd'%20mask%3D'url(%23m)'%2F%3E%3Ccircle%20cx%3D'72'%20cy%3D'73'%20r%3D'11.5'%20fill%3D'%23E85002'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
 <style>
-  /* Layout A4 do PDF do orçamento — mesmo sistema visual do Orça Mais, sem efeitos de vidro (impressão) */
+  /* Layout A4 do PDF do orçamento — mesmo sistema visual do Orçandoo, sem efeitos de vidro (impressão) */
   :root{
     --fg:#151515; --muted:#667085; --muted-2:#98a2b3; --line:#ececec;
     --primary:#C24100; --primary-2:#E85002; --primary-soft:#fdeee5; --primary-ink:#333333;
@@ -79,9 +81,16 @@
   /* Rodapé */
   .foot{margin-top:auto;padding:8mm 0 9mm;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);font-size:7.5pt;color:var(--muted-2)}
   .foot .made{display:flex;align-items:center;gap:6px}
+  .foot .wm{font-family:'Bricolage Grotesque',Poppins,sans-serif;font-weight:800;letter-spacing:-.05em;color:#000;font-size:9pt}
+  .foot .wm i{font-style:normal;color:#E85002}
   .foot .om{width:14px;height:14px;border-radius:4px;background:#000;color:#E85002;font-size:6pt;font-weight:700;display:grid;place-items:center}
 
+  @media (max-width:840px){
+    .toolbar{flex-wrap:wrap;gap:8px;padding:10px}
+    .sheet{margin:12px auto}
+  }
   @media print{
+    .sheet{zoom:1!important}
     body{background:#fff}
     .toolbar{display:none}
     .sheet{margin:0;box-shadow:none;width:210mm;min-height:297mm;height:auto;overflow:visible}
@@ -112,7 +121,7 @@
 </head>
 <body>
 <div class="toolbar">
-  <a href="javascript:history.back()"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</a>
+  <a href="orcamento.html" onclick="if(history.length>1&&document.referrer.startsWith(location.origin)){history.back();return false}"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</a>
   <span class="sep"></span>
   <span class="sep"></span>
   <button class="primary" onclick="window.print()"><svg viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>Baixar / Imprimir PDF</button>
@@ -181,7 +190,7 @@
 
     <footer class="foot">
       <span>atendimento@suportemais.com</span>
-      <span class="made"><span class="om">OM</span>Orça Mais · um produto DevMais</span>
+      <span class="made"><b class="wm">orçandoo<i>.</i></b> · um produto DevMais</span>
       <span>1/1</span>
     </footer>
   </div>
@@ -218,6 +227,14 @@
       test.src = tr.dataset.photo;
     });
     render();
+  })();
+</script>
+<script>
+  // Celular: a folha A4 encolhe para caber na tela (a impressão continua em A4)
+  (function(){
+    const sheet=document.querySelector(".sheet");
+    const fit=()=>{const w=Math.min(innerWidth, screen.width || innerWidth, document.documentElement.clientWidth)-16;sheet.style.zoom=w<794?(w/794).toFixed(3):"";};
+    fit();addEventListener("resize",fit);
   })();
 </script>
 </body>

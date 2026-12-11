@@ -1,0 +1,73 @@
+/* =========================================================
+   Animate on Scroll
+   Mesma ideia da diretiva AnimateOnScroll do PrimeVue
+   (enterClass / leaveClass), com as classes de animação no
+   estilo do plugin tailwindcss-primeui, sem Vue e sem Tailwind.
+   ========================================================= */
+
+@keyframes aos-enter {
+  from {
+    opacity: var(--aos-enter-opacity, 1);
+    transform: translate3d(var(--aos-enter-x, 0), var(--aos-enter-y, 0), 0)
+               scale(var(--aos-enter-scale, 1))
+               rotate(var(--aos-enter-rotate, 0));
+    filter: blur(var(--aos-enter-blur, 0));
+  }
+}
+@keyframes aos-leave {
+  to {
+    opacity: var(--aos-leave-opacity, 1);
+    transform: translate3d(var(--aos-leave-x, 0), var(--aos-leave-y, 0), 0)
+               scale(var(--aos-leave-scale, 1));
+  }
+}
+
+/* Escondido até entrar na tela */
+[data-aos-enter] { opacity: 0; }
+[data-aos-enter].aos-shown { opacity: 1; }
+
+.animate-enter {
+  opacity: 1;
+  animation: aos-enter var(--aos-duration, .6s) var(--aos-ease, cubic-bezier(.2, .7, .2, 1)) var(--aos-delay, 0s) both;
+}
+.animate-leave {
+  animation: aos-leave var(--aos-duration, .3s) ease-in var(--aos-delay, 0s) forwards;
+}
+
+/* Fade */
+.fade-in    { --aos-enter-opacity: 0; }
+.fade-in-10 { --aos-enter-opacity: .1; }
+.fade-in-50 { --aos-enter-opacity: .5; }
+.fade-out-0 { --aos-leave-opacity: 0; }
+
+/* Slide (8 = 2rem, 12 = 3rem, 20 = 5rem) */
+.slide-in-from-l-8  { --aos-enter-x: -2rem; }
+.slide-in-from-l-20 { --aos-enter-x: -5rem; }
+.slide-in-from-r-8  { --aos-enter-x: 2rem; }
+.slide-in-from-r-20 { --aos-enter-x: 5rem; }
+.slide-in-from-b-8  { --aos-enter-y: 2rem; }
+.slide-in-from-b-12 { --aos-enter-y: 3rem; }
+.slide-in-from-t-8  { --aos-enter-y: -2rem; }
+.slide-out-to-b-8   { --aos-leave-y: 2rem; }
+
+/* Zoom, giro e desfoque */
+.zoom-in-90  { --aos-enter-scale: .9; }
+.zoom-in-95  { --aos-enter-scale: .95; }
+.zoom-out-95 { --aos-leave-scale: .95; }
+.spin-in-2   { --aos-enter-rotate: -2deg; }
+.blur-in     { --aos-enter-blur: 8px; }
+
+/* Duração e atraso */
+.animate-duration-300  { --aos-duration: .3s; }
+.animate-duration-500  { --aos-duration: .5s; }
+.animate-duration-700  { --aos-duration: .7s; }
+.animate-duration-1000 { --aos-duration: 1s; }
+.animate-delay-100 { --aos-delay: .1s; }
+.animate-delay-200 { --aos-delay: .2s; }
+.animate-delay-300 { --aos-delay: .3s; }
+.animate-delay-400 { --aos-delay: .4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos-enter] { opacity: 1 !important; }
+  .animate-enter, .animate-leave { animation: none !important; }
+}

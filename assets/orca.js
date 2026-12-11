@@ -1,4 +1,4 @@
-/* Orça Mais — shell compartilhado (menu, topo, fundo e ícones)
+/* Orçandoo — shell compartilhado (menu, topo, fundo e ícones)
    Uso: <body data-page="orcamentos" data-title="Orçamentos">
           <div class="app"><main> ...conteúdo da página... </main></div>
         <script src="assets/orca.js"></script> */
@@ -47,7 +47,7 @@
   const allowed = fabrica ? pageId === 'producao' || !pageId : !(account.perfil === 'vendedor' && HIDE_VENDEDOR.includes(pageId));
   if (!allowed && document.querySelector('.app')) { location.replace(account.home); return; }
   const page = document.body.dataset.page || '';
-  const title = document.body.dataset.title || 'Orça Mais';
+  const title = document.body.dataset.title || 'Orçandoo';
   const app = document.querySelector('.app');
   const main = app && app.querySelector('main');
 
@@ -70,8 +70,9 @@
       </nav>`).join('');
 
     app.insertAdjacentHTML('afterbegin', `
-      <aside class="sidebar">
-        <a href="${account.home}" class="brand side-brand"><div class="brand-name">Orça Mais<span class="brand-dot">.</span></div></a>
+      <aside class="sidebar" id="sidebar">
+        <button class="icon-btn side-close" id="sideClose" aria-label="Fechar menu"><svg class="i" data-i="x"></svg></button>
+        <a href="${account.home}" class="brand side-brand"><div class="brand-name wordmark">orçandoo<span class="brand-dot">.</span></div></a>
         ${nav}
         <div class="sidebar-foot">
           <div class="acc-wrap">
@@ -85,15 +86,15 @@
               <span class="acc-switch"><svg class="i" data-i="refresh"></svg>Trocar conta</span>
             </button>
           </div>
-          <a href="#" class="collapse"><svg class="i" data-i="chevLeft"></svg>Recolher</a>
         </div>
       </aside>`);
 
     main.insertAdjacentHTML('afterbegin', `
       <div class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg class="i" data-i="menu"></svg></button>
         <div class="crumb"><b>${title}</b><small>SUPORTE+</small></div>
         <div class="top-actions">
-          <button class="icon-btn" title="Notificações"><svg class="i" data-i="bell"></svg></button>
+          <button class="icon-btn" id="bellBtn" title="Notificações" aria-label="Notificações"><svg class="i" data-i="bell"></svg></button>
           <a class="icon-btn live-btn" id="liveBtn" href="status.html" target="_blank" rel="noopener" title="Status geral (abrir na TV)" aria-label="Status geral, abre em nova aba"><svg class="i" data-i="monitor"></svg><span class="live-dot" aria-hidden="true"></span></a>
           </div>
         </div>
@@ -175,6 +176,7 @@
     factory:'<path d="M2 20V9l6 4V9l6 4V4h6v16z"/><path d="M2 20h20M7 16h2M12 16h2M17 16h2"/>',
     truck:'<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
     kanban:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/>',
+    menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
     sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
   };
   function paintIcons(root) {
@@ -197,6 +199,198 @@
     if (e.ctrlKey || e.metaKey) window.open(tr.dataset.href, "_blank");
     else location.href = tr.dataset.href;
   });
+  // Celular: menu lateral vira gaveta
+  const menuBtn = document.getElementById('menuBtn'), sidebar = document.getElementById('sidebar');
+  if (menuBtn && sidebar) {
+    const shade = document.createElement('div');
+    shade.className = 'nav-shade';
+    document.body.appendChild(shade);
+    const setNav = open => {
+      document.body.classList.toggle('nav-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      if (open) sidebar.querySelector('a, button')?.focus();
+    };
+    menuBtn.addEventListener('click', () => setNav(true));
+    document.getElementById('sideClose').addEventListener('click', () => { setNav(false); menuBtn.focus(); });
+    shade.addEventListener('click', () => setNav(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); menuBtn.focus(); } });
+    matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) setNav(false); });
+  }
+
+  // Celular: cada célula das tabelas ganha o nome da coluna (vira card no CSS)
+  function labelTables(root) {
+    (root || document).querySelectorAll('table').forEach(t => {
+      const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+      if (!heads.length) return;
+      t.classList.add('rt');
+      t.querySelectorAll('tbody tr').forEach(tr => {
+        let col = 0;
+        [...tr.children].forEach(td => {
+          if (heads[col] && !td.hasAttribute('data-label')) td.setAttribute('data-label', heads[col]);
+          col += td.colSpan || 1;
+        });
+      });
+    });
+  }
+  labelTables();
+  let lt;
+  new MutationObserver(() => { clearTimeout(lt); lt = setTimeout(() => labelTables(), 60); })
+    .observe(document.body, { childList: true, subtree: true });
+  window.Orca = Object.assign(window.Orca || {}, { labelTables });
+
+  // Celular: filtros recolhidos atrás de um botão
+  document.querySelectorAll("main .filters, main .toolbar").forEach(f => {
+    if (f.querySelectorAll(".field").length < 3) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-ghost filters-toggle";
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = "<svg class=\"i\" data-i=\"filter\"></svg>Filtros<svg class=\"i chev\" data-i=\"chevDown\"></svg>";
+    f.before(btn);
+    f.classList.add("collapsible");
+    btn.addEventListener("click", () => { const o = f.classList.toggle("open"); btn.setAttribute("aria-expanded", String(o)); });
+  });
+
+  // ===== Ações do protótipo: todo botão dá um retorno =====
+  const toastBox = document.createElement('div');
+  toastBox.className = 'toasts'; toastBox.setAttribute('role', 'status'); toastBox.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toastBox);
+  function toast(msg, kind) {
+    const t = document.createElement('div');
+    t.className = 'toast' + (kind ? ' ' + kind : '');
+    t.innerHTML = '<svg class="i" data-i="' + (kind === 'warn' ? 'alert' : 'check') + '"></svg><span></span>';
+    t.querySelector('span').textContent = msg;
+    paintIcons(t); toastBox.appendChild(t);
+    setTimeout(() => t.classList.add('out'), 2600);
+    setTimeout(() => t.remove(), 3000);
+  }
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  const firstTable = () => document.querySelector('main table');
+  const listHref = () => { const a = [...document.querySelectorAll('main a')].find(a => /^←|voltar|cancelar/i.test(a.textContent.trim()) && a.getAttribute('href') && a.getAttribute('href') !== '#'); return a ? a.getAttribute('href') : null; };
+  const go = (href, delay) => setTimeout(() => { location.href = href; }, delay == null ? 700 : delay);
+
+  // Filtros: texto e seleções filtram as linhas da tabela
+  function applyFilters(scope) {
+    const t = firstTable(); if (!t) return;
+    const terms = [...scope.querySelectorAll('input[type=search], input:not([type]), input[type=text], select')]
+      .map(el => el.tagName === 'SELECT' ? (el.selectedIndex > 0 ? el.value : '') : el.value)
+      .map(norm).filter(Boolean);
+    let shown = 0;
+    t.querySelectorAll('tbody tr').forEach(tr => {
+      if (tr.classList.contains('empty-row')) return;
+      const txt = norm(tr.textContent);
+      const ok = terms.every(x => txt.includes(x));
+      tr.hidden = !ok; if (ok) shown++;
+    });
+    setEmpty(t, shown);
+    toast(shown ? shown + (shown === 1 ? ' resultado' : ' resultados') : 'Nenhum resultado para esse filtro', shown ? '' : 'warn');
+  }
+  function setEmpty(t, shown) {
+    let er = t.querySelector('tr.empty-row');
+    if (!shown && !er) {
+      const cols = t.querySelectorAll('thead th').length || 1;
+      t.querySelector('tbody').insertAdjacentHTML('beforeend', '<tr class="empty-row"><td colspan="' + cols + '" style="text-align:center;color:#8a8a8a;padding:28px">Nada encontrado. <a href="#" data-clear style="color:var(--primary);font-weight:600">Limpar filtros</a></td></tr>');
+    } else if (shown && er) er.remove();
+  }
+  // Abas de status (Todos, Rascunho, Pago...)
+  document.querySelectorAll('main nav.tabs a[href="#"], main nav.tabs a[href$=".html"]').forEach(a => {
+    const nav = a.closest('nav.tabs'); if (nav.classList.contains('fab-tabs')) return;
+    const all = nav.querySelector('a');
+    if (a.getAttribute('href') !== '#' && a !== all) return;
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      nav.querySelectorAll('a').forEach(x => { x.classList.toggle('active', x === a); x.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current', 'true');
+      const t = firstTable(); if (!t) return;
+      const label = norm(a.childNodes[0].textContent);
+      let shown = 0;
+      t.querySelectorAll('tbody tr').forEach(tr => {
+        if (tr.classList.contains('empty-row')) return;
+        const st = [...tr.querySelectorAll('.badge')].map(b => norm(b.textContent));
+        const ok = a === all || st.some(s => s === label);
+        tr.hidden = !ok; if (ok) shown++;
+      });
+      setEmpty(t, shown);
+    });
+  });
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-clear]'); if (!c) return;
+    e.preventDefault();
+    document.querySelectorAll('main .filters input, main .toolbar input').forEach(i => { if (i.type !== 'date') i.value = ''; else i.value = ''; });
+    document.querySelectorAll('main .filters select, main .toolbar select').forEach(s => s.selectedIndex = 0);
+    const all = document.querySelector('main nav.tabs:not(.fab-tabs) a'); if (all) all.click();
+    const t = firstTable(); if (t) { t.querySelectorAll('tbody tr').forEach(tr => tr.hidden = false); t.querySelector('tr.empty-row')?.remove(); }
+  });
+  document.querySelectorAll('main .filters input, main .toolbar input').forEach(inp => inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); applyFilters(inp.closest('.filters, .toolbar')); }
+  }));
+
+  // Regras por texto do botão (só botões sem comportamento próprio)
+  const RULES = [
+    [/^(aplicar|aplicar filtros|buscar)$/, b => applyFilters(b.closest('.filters, .toolbar, .card') || document)],
+    [/^(excluir|revogar|remover)$/, b => {
+      const row = b.closest('tr, .row-item, li, .card');
+      if (!confirm('Tem certeza? Essa ação não pode ser desfeita.')) return;
+      if (row && row.tagName === 'TR') { row.style.transition = 'opacity .25s'; row.style.opacity = '0'; setTimeout(() => row.remove(), 250); }
+      toast(/revogar/.test(norm(b.textContent)) ? 'Convite revogado' : 'Excluído');
+    }],
+    [/^(desativar|ativar)$/, b => {
+      const on = norm(b.textContent) === 'desativar';
+      const row = b.closest('tr');
+      const badge = row && [...row.querySelectorAll('.badge')].find(x => /ativo|inativo/i.test(x.textContent));
+      if (badge) { badge.textContent = on ? 'Inativo' : 'Ativo'; badge.className = 'badge ' + (on ? 'neutral' : 'green'); }
+      b.lastChild.textContent = on ? 'Ativar' : 'Desativar';
+      toast(on ? 'Vendedor desativado' : 'Vendedor ativado');
+    }],
+    [/^salvar rascunho$/, () => { toast('Rascunho salvo'); go('orcamentos.html'); }],
+    [/^enviar link$/, () => { toast('Orçamento criado e link enviado'); go('orcamento.html'); }],
+    [/^(salvar|adicionar produto|adicionar metodo)$/, b => {
+      const form = b.closest('form') || document.querySelector('main form');
+      let req = form ? [...form.querySelectorAll('[required]')].find(i => !i.value.trim()) : null;
+      if (!req && /-novo\.html$/.test(location.pathname)) { const first = document.querySelector('main input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=search])'); if (first && !first.value.trim()) req = first; }
+      if (req) { req.focus(); req.reportValidity?.(); return toast('Preencha os campos obrigatórios', 'warn'); }
+      if (/adicionar/.test(norm(b.textContent))) return toast('Adicionado');
+      toast('Salvo com sucesso');
+      const back = listHref(); if (back && /-novo\.html$/.test(location.pathname)) go(back);
+    }],
+    [/^convidar$/, b => {
+      const em = b.closest('.card, form, div').querySelector('input[type=email], input');
+      if (em && !em.value.trim()) { em.focus(); return toast('Digite o e-mail de quem vai ser convidado', 'warn'); }
+      toast('Convite enviado' + (em ? ' para ' + em.value.trim() : '')); if (em) em.value = '';
+    }],
+    [/^registrar pagamento$/, b => {
+      const form = b.closest('form'); const v = form && form.querySelector('input');
+      if (v && !v.value.trim()) { v.focus(); return toast('Informe o valor do pagamento', 'warn'); }
+      toast('Pagamento registrado'); form && form.reset();
+    }],
+    [/^whatsapp$/, () => { window.open('https://wa.me/?text=' + encodeURIComponent('Olá! Segue o seu orçamento: ' + location.origin + '/proposta.html'), '_blank', 'noopener'); }],
+    [/^e-?mail$/, () => { location.href = 'mailto:?subject=' + encodeURIComponent('Seu orçamento') + '&body=' + encodeURIComponent('Olá! Segue o link do seu orçamento: ' + location.origin + '/proposta.html'); }],
+    [/^duplicar$/, () => { toast('Orçamento duplicado'); go('orcamento-novo.html'); }],
+    [/^regenerar$/, () => {
+      const pub = document.getElementById('pub');
+      const tok = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
+      if (pub) { if ('value' in pub && pub.tagName === 'INPUT') pub.value = pub.value.replace(/[^/]+$/, tok); else pub.textContent = pub.textContent.replace(/[^/]+$/, tok); }
+      toast('Novo link gerado. O link antigo parou de funcionar.');
+    }],
+    [/^atualizar status$/, b => { const s = b.closest('.card, form, div').querySelector('select'); toast('Status atualizado' + (s ? ' para ' + s.value : '')); }],
+    [/^copiar$/, b => {
+      const box = b.closest('.card, div'); const src = box && box.querySelector('input, code, .mono');
+      const txt = src ? (src.value || src.textContent) : '';
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Copiado'), () => toast('Copiado'));
+    }],
+  ];
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || !b.closest('main') || b.id || Object.keys(b.dataset).length || b.classList.contains('filters-toggle') || b.closest('.drawer, .catalog')) return;
+    const label = norm(b.textContent || b.getAttribute('aria-label'));
+    const rule = RULES.find(([re]) => re.test(label));
+    if (!rule) return;
+    e.preventDefault();
+    rule[1](b);
+  });
+  document.getElementById('bellBtn')?.addEventListener('click', () => toast('Nenhuma notificação nova'));
+  window.Orca = Object.assign(window.Orca || {}, { toast });
+
   // Seletor de conta
   const accBtn = document.getElementById('accBtn'), accMenu = document.getElementById('accMenu');
   if (accBtn && accMenu) {
@@ -221,6 +415,6 @@
       liveBtn.classList.toggle('has-alert', Pd.ORDERS.some(o => Pd.dueStatus(S.orders[o.id]).kind === 'late') || S.materials.some(m => (needs[m.id] || 0) > m.stock)); };
     window.addEventListener('load', () => { if (window.Producao) return mark(); const sc = document.createElement('script'); sc.src = 'assets/producao.js'; sc.onload = mark; document.head.appendChild(sc); });
   }
-  window.Orca = { paintIcons, icons: P, account };
+  window.Orca = Object.assign(window.Orca || {}, { paintIcons, icons: P, account });
   paintIcons();
 })();
