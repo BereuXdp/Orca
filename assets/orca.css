@@ -764,9 +764,9 @@ tbody tr.link-row:hover td{background:#fdf6f1}
 }
 
 /* Logo Orçandoo (mesmo da landing) */
-.wordmark,.side-brand .brand-name.wordmark{font-family:'Bricolage Grotesque',Poppins,sans-serif;font-weight:800;letter-spacing:-.055em;line-height:1}
+.wordmark,.side-brand .brand-name.wordmark{font-family:Fredoka,Poppins,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1}
 .side-brand .brand-name.wordmark{font-size:30px}
-.wordmark .brand-dot{color:var(--primary,#E85002)}
+.wordmark .brand-dot{color:#E85002}
 
 /* Avisos rápidos (toast) */
 .toasts{position:fixed;z-index:400;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
@@ -876,3 +876,21 @@ button,.btn,.tabbar a,.tabbar button,.tabs a,.nav a,.icon-btn,.mini,.chip{-webki
 .dr-owner{display:flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px;border:1px solid #e6e6e6;border-radius:12px;background:#f7f7f7;font-size:13px;line-height:1.3}
 body.perfil-fabrica .hide-fabrica{display:none!important}
 @media (max-width:900px){.drawer{z-index:210}.drawer-bg{z-index:205}.dr-two{grid-template-columns:1fr}.dr-foot{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+
+/* Botão Sair do sistema (menu lateral) */
+.side-logout{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#d6d6d6;font:500 13.5px Poppins,sans-serif;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.side-logout svg.i{width:16px;height:16px}
+.side-logout:hover{background:rgba(220,38,38,.14);border-color:rgba(248,113,113,.45);color:#fca5a5}
+.side-logout:focus-visible{outline:2px solid #E85002;outline-offset:2px}
+/* Card da conta mais compacto, para caber o "Sair" sem cortar o menu */
+@media (min-width:901px){
+  .sidebar{overflow-y:auto;scrollbar-width:none}
+  .sidebar::-webkit-scrollbar{display:none}
+}
+.sidebar .me{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;row-gap:10px;padding:14px;text-align:left}
+.sidebar .me .avatar{width:38px;height:38px;font-size:15px}
+.sidebar .me>div:not(.avatar){min-width:0}
+.sidebar .me>div:not(.avatar) b,.sidebar .me>div:not(.avatar) small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar .me .acc-switch{grid-column:1 / -1;justify-content:center}
+.sidebar .me::before{top:10px;right:10px}
+.side-dm{margin-top:4px}

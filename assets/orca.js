@@ -73,7 +73,7 @@
     app.insertAdjacentHTML('afterbegin', `
       <aside class="sidebar" id="sidebar">
         <button class="icon-btn side-close" id="sideClose" aria-label="Fechar menu"><svg class="i" data-i="x"></svg></button>
-        <a href="${account.home}" class="brand side-brand"><div class="brand-name wordmark">orçandoo<span class="brand-dot">.</span></div></a>
+        <a href="${account.home}" class="brand side-brand"><div class="brand-name wordmark">orçand<span class="brand-dot"><svg class="inf" viewBox="0 0 100 50" role="img" aria-label="oo" style="display:inline-block;height:.516em;width:1.032em;vertical-align:0;overflow:visible;margin-left:.03em"><path d="M27 7.25C39 7.25 42 12.75 50 12.75S61 7.25 73 7.25C82.94 7.25 92.75 15.06 92.75 25S82.94 42.75 73 42.75C61 42.75 58 37.25 50 37.25S39 42.75 27 42.75C17.06 42.75 7.25 34.94 7.25 25S17.06 7.25 27 7.25Z" fill="none" stroke="currentColor" stroke-width="14.5" stroke-linejoin="round"/></svg></span>.</div></a>
         ${nav}
         <div class="sidebar-foot">
           <div class="acc-wrap">
@@ -87,6 +87,7 @@
               <span class="acc-switch"><svg class="i" data-i="refresh"></svg>Trocar conta</span>
             </button>
           </div>
+          <button type="button" class="side-logout" id="logoutBtn"><svg class="i" data-i="logout"></svg>Sair do sistema</button>
           <a class="side-dm" href="https://devmais.com" target="_blank" rel="noopener" aria-label="Um produto Dev+, abrir o site da Dev+">um produto <svg class="dm-logo" viewBox="203 453 674 173" role="img" aria-label="Dev+"><defs><linearGradient id="dmg-side" x1="0" y1="470" x2="0" y2="608" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0ae087"/><stop offset=".55" stop-color="#14935c"/><stop offset="1" stop-color="#112a22"/></linearGradient></defs><g fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M210 460H275A79.5 79.5 0 0 1 275 619H210Z"/><path d="M376 460H496V495H415V521H487V558H415V583H496V619H376Z"/><path d="M519 460H560L606 562L652 460H695L627 619H588Z"/></g><g fill="url(#dmg-side)"><path d="M786 470H821C819 500 812 525 795 537C780 550 760 556 722 552L729 518C750 525 770 525 778 518C787 510 788 490 786 470Z"/><path d="M809 608H774C776 578 783 553 800 541C815 528 835 522 873 526L866 560C845 553 825 553 817 560C808 568 807 588 809 608Z"/></g></svg></a>
         </div>
       </aside>`);
@@ -134,6 +135,7 @@
     plus:'<path d="M12 5v14M5 12h14"/>',
     minus:'<path d="M5 12h14"/>',
     x:'<path d="M18 6 6 18M6 6l12 12"/>',
+    logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
     check:'<path d="m5 12 5 5L20 7"/>',
     filter:'<path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/>',
     trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
@@ -433,6 +435,12 @@
       }
     });
   }
+  // Sair do sistema: volta para a landing
+  document.getElementById('logoutBtn')?.addEventListener('click', () => {
+    if (!confirm('Deseja sair do sistema?')) return;
+    localStorage.removeItem(ACC_KEY);
+    location.href = 'index.html';
+  });
   // Botão do monitor: abre a página de status (TV). A bolinha fica vermelha se houver algo urgente.
   const liveBtn = document.getElementById('liveBtn');
   if (liveBtn) {
