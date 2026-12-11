@@ -61,8 +61,9 @@
   .hero h1{font-size:clamp(40px,6.2vw,76px);margin:22px auto 0;max-width:900px}
   .hero h1 em{font-style:normal;color:var(--orange)}
   .hero p.lead{font-size:clamp(16px,1.6vw,19px);color:var(--g2);max-width:640px;margin:20px auto 0}
-  .hero-form{display:flex;gap:8px;max-width:470px;margin:30px auto 0;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
-  .hero-form input{flex:1;min-width:0;border:0;outline:0;padding:0 16px;font:14px Poppins,sans-serif;background:transparent}
+  .hero-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px auto 0}
+  .hero-ctas .btn{height:52px;padding:0 26px;font-size:15px}
+  .cta-btn{height:54px;padding:0 30px;font-size:15.5px;flex:none;white-space:nowrap}
   .hero-note{font-size:12.5px;color:var(--g3);margin-top:12px}
 
   /* Faixa de segmentos */
@@ -333,11 +334,6 @@
   .cta-card h2{font-size:clamp(36px,5.4vw,66px);max-width:720px;position:relative}
   .cta-row{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:30px;flex-wrap:wrap;position:relative}
   .cta-row p{color:var(--g2);max-width:460px;font-size:16px}
-  .cta-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;min-width:min(100%,560px)}
-  .cta-form input{border:0;outline:0;background:var(--bg);border-radius:12px;padding:0 14px;height:44px;font:14px Poppins,sans-serif;min-width:0}
-  .cta-form input:focus{box-shadow:0 0 0 2px var(--orange)}
-  .cta-ok{display:none;align-items:center;gap:10px;font-weight:600;color:#0f8a4a;background:#e7f7ee;border-radius:14px;padding:14px 18px}
-  .cta-ok.show{display:flex}
 
   /* Rodapé */
   footer{background:var(--black);color:#cfcfcf;padding:70px 0 0;overflow:hidden}
@@ -404,14 +400,12 @@
     .app-aside{border-top:1px solid var(--line)}
     .app-main{border-right:0}
     .ps,.how-grid{grid-template-columns:1fr}
-    .hero-form{flex-direction:column;border-radius:18px}
-    .hero-form input{height:44px}
-    .hero-form .btn{justify-content:center}
+    .hero-ctas{flex-direction:column;align-items:stretch;max-width:360px}
+    .hero-ctas .btn,.cta-btn{justify-content:center;width:100%}
     .panel{min-height:360px;padding:22px}
     .kb{grid-template-columns:repeat(2,1fr)}
     .kb-col:nth-child(n+3){display:none}
     .cta-card{padding:40px 24px}
-    .cta-form{grid-template-columns:1fr}
     .facts{grid-template-columns:1fr 1fr}
     .copy{flex-direction:column;gap:6px}
   }
@@ -429,6 +423,9 @@
   .how-step.last .hs-n{color:#777}
   .how-step h3{margin-top:16px}
 
+  /* nada vaza para o lado em celulares estreitos (clip não cria rolagem nem quebra o menu fixo) */
+  html,body{overflow-x:clip}
+  .plan,.calc{min-width:0}
   /* logo: nunca quebra linha e encolhe no celular */
   a.logo span{white-space:nowrap}
   @media (max-width:640px){a.logo{font-size:22px}}
@@ -456,7 +453,7 @@
     </nav>
     <div class="nav-cta">
       <a href="dashboard.html" class="login" aria-label="Entrar no sistema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Entrar</a>
-      <a href="#contato" class="btn btn-orange btn-sm">Agendar<span class="hide-sm"> demonstração</span> <span class="ar">→</span></a>
+      <a href="cadastro.html" class="btn btn-orange btn-sm">Começar<span class="hide-sm"> agora</span> <span class="ar">→</span></a>
     </div>
   </div>
 </header>
@@ -468,12 +465,11 @@
     <a href="#recursos" class="pill" data-aos-enter="animate-enter fade-in slide-in-from-b-8 blur-in animate-duration-700 " data-aos-once>Novo: painel da fábrica e status na TV <span>Ver →</span></a>
     <h1 data-aos-enter="animate-enter fade-in slide-in-from-b-8 blur-in animate-duration-700 animate-delay-100" data-aos-once>Do orçamento à entrega, <em>sem planilha</em> no meio do caminho</h1>
     <p class="lead" data-aos-enter="animate-enter fade-in slide-in-from-b-8 blur-in animate-duration-700 animate-delay-200" data-aos-once>O Orçandoo cria orçamentos bonitos em minutos, envia pelo WhatsApp, recebe a aprovação do cliente com um clique e acompanha a venda até sair da fábrica.</p>
-    <form class="hero-form" data-goto="contato" data-aos-enter="animate-enter fade-in slide-in-from-b-8 blur-in animate-duration-700 animate-delay-300" data-aos-once>
-      <label for="heroEmail" class="sr" style="position:absolute;left:-9999px">Seu e-mail</label>
-      <input id="heroEmail" type="email" placeholder="Qual é o seu e-mail de trabalho?" autocomplete="email">
-      <button class="btn btn-orange">Quero conhecer <span class="ar">→</span></button>
-    </form>
-    <div class="hero-note" data-aos-enter="animate-enter fade-in slide-in-from-b-8 blur-in animate-duration-700 animate-delay-400" data-aos-once>Demonstração gratuita · sem compromisso</div>
+    <div class="hero-ctas" data-aos-enter="animate-enter fade-in slide-in-from-b-8 blur-in animate-duration-700 animate-delay-300" data-aos-once>
+      <a href="cadastro.html" class="btn btn-orange">Criar minha conta <span class="ar">→</span></a>
+      <a href="dashboard.html" class="btn btn-ghost">Ver o sistema</a>
+    </div>
+    <div class="hero-note" data-aos-enter="animate-enter fade-in slide-in-from-b-8 blur-in animate-duration-700 animate-delay-400" data-aos-once>Cadastro em 2 minutos · pagamento seguro pela Stripe</div>
     <div class="segments" aria-label="Feito para">
       <div class="seg-track">
         <div class="seg"><i>🛋️</i>Móveis planejados</div><div class="seg"><i>🔧</i>Assistência técnica</div><div class="seg"><i>🖨️</i>Gráficas</div><div class="seg"><i>❄️</i>Climatização</div><div class="seg"><i>💻</i>Informática</div><div class="seg"><i>🏗️</i>Serralherias</div><div class="seg"><i>☀️</i>Energia solar</div><div class="seg"><i>🎉</i>Eventos</div>
@@ -558,7 +554,7 @@
       <span class="eyebrow">Um sistema, três visões</span>
       <h2 style="margin-top:14px">Cada pessoa vê o que precisa para trabalhar</h2>
       <p>O vendedor vende, o gestor acompanha e a fábrica produz. Cada perfil tem a sua tela, com as permissões certas.</p>
-      <div class="btns"><a href="#contato" class="btn btn-orange">Agendar demonstração <span class="ar">→</span></a><a href="dashboard.html" class="btn btn-dark">Ver o sistema <span class="ar">→</span></a></div>
+      <div class="btns"><a href="cadastro.html" class="btn btn-orange">Criar minha conta <span class="ar">→</span></a><a href="dashboard.html" class="btn btn-dark">Ver o sistema <span class="ar">→</span></a></div>
     </div>
     <div class="roles" data-aos-enter="animate-enter fade-in zoom-in-90 animate-duration-1000" data-aos-leave="animate-leave fade-out-0 animate-duration-300">
       <article class="role side l">
@@ -592,7 +588,7 @@
         <span class="eyebrow">Aprovação em um clique</span>
         <h2>Mande o orçamento e receba o "aprovado" no mesmo dia</h2>
         <p>O cliente recebe um link com a proposta completa e o PDF. Ele aprova ali mesmo, e o status muda sozinho no sistema. Sem print, sem "me manda de novo".</p>
-        <a href="#contato" class="btn btn-orange">Quero vender mais rápido <span class="ar">→</span></a>
+        <a href="cadastro.html" class="btn btn-orange">Quero vender mais rápido <span class="ar">→</span></a>
         <div class="facts">
           <div><b>1 link</b><small>com a proposta, o PDF e o botão de aprovar</small></div>
           <div><b>7 dias</b><small>de validade padrão, ajustável em cada orçamento</small></div>
@@ -738,7 +734,7 @@
           <li>Quadro da fábrica</li><li>Agenda e estoque</li>
           <li>Status ao vivo na TV</li><li>Perfis e permissões</li>
         </ul>
-        <a href="#contato" class="btn">Agendar demonstração <span class="ar">→</span></a>
+        <a href="cadastro.html" class="btn" id="planBtn">Assinar agora <span class="ar">→</span></a>
       </article>
       <div class="calc" data-aos-enter="animate-enter fade-in slide-in-from-r-20 animate-duration-1000" data-aos-leave="animate-leave fade-out-0 animate-duration-300">
         <h3>Quanto fica para a sua equipe?</h3>
@@ -782,13 +778,8 @@
     <div class="cta-card" data-aos-enter="animate-enter fade-in zoom-in-90 animate-duration-1000" data-aos-leave="animate-leave fade-out-0 animate-duration-300">
       <h2>Pare de orçar no improviso</h2>
       <div class="cta-row">
-        <p>Veja o Orçandoo funcionando com os produtos da sua empresa. A gente mostra em 20 minutos, sem compromisso.</p>
-        <form class="cta-form" id="ctaForm">
-          <input id="cName" required placeholder="Seu nome" autocomplete="name" aria-label="Seu nome">
-          <input id="cEmail" type="email" required placeholder="E-mail de trabalho" autocomplete="email" aria-label="E-mail de trabalho">
-          <button class="btn btn-orange">Agendar <span class="ar">→</span></button>
-        </form>
-        <div class="cta-ok" id="ctaOk" role="status">✓ Recebemos! Vamos entrar em contato para marcar a demonstração.</div>
+        <p>Crie a conta da sua empresa em 2 minutos, escolha quantos usuários quer e comece a orçar hoje mesmo.</p>
+        <a href="cadastro.html" class="btn btn-orange cta-btn">Criar minha conta <span class="ar">→</span></a>
       </div>
     </div>
   </div>
@@ -822,14 +813,9 @@
 
   // Animações de entrada: assets/animate-on-scroll.js
 
-  // Formulário do topo leva o e-mail para o contato
-  document.querySelector('.hero-form').addEventListener('submit', e => {
-    e.preventDefault();
-    const v = document.getElementById('heroEmail').value;
-    document.getElementById('cEmail').value = v;
-    document.getElementById('contato').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    setTimeout(() => document.getElementById('cName').focus({ preventScroll: true }), 500);
-  });
+  // O botão do plano leva a quantidade da calculadora para o cadastro (pela sessão do navegador, não pela URL)
+  const SIGNUP = 'orcandoo.cadastro';
+  const toSignup = extra => { const cur = JSON.parse(sessionStorage.getItem(SIGNUP) || '{}'); sessionStorage.setItem(SIGNUP, JSON.stringify({ ...cur, ...extra })); location.href = 'cadastro.html'; };
 
   // Calculadora de preço
   const BASE = 347.90, INCL = 5, EXTRA = 19.90;
@@ -849,12 +835,8 @@
   document.querySelectorAll('.stepper [data-d]').forEach(b => b.addEventListener('click', () => calc(Number(cN.value) + Number(b.dataset.d))));
   calc(5);
 
-  // Contato (protótipo: ainda não envia para lugar nenhum)
-  document.getElementById('ctaForm').addEventListener('submit', e => {
-    e.preventDefault();
-    e.target.style.display = 'none';
-    document.getElementById('ctaOk').classList.add('show');
-  });
+  // O botão do plano leva a quantidade escolhida na calculadora
+  document.getElementById('planBtn').addEventListener('click', e => { e.preventDefault(); toSignup({ usuarios: Number(cN.value) || 5 }); });
 })();
 </script>
 </body>
