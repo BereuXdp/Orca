@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/orca.css">
+<link rel="stylesheet" href="assets/to-top.css">
 <style>
   .grid.detail{grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr)}
   .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);margin-top:6px}
@@ -175,6 +176,7 @@
   </main>
 </div>
 <script src="assets/orca.js"></script>
+<script src="assets/to-top.js"></script>
 <script>
   document.getElementById('copy').addEventListener('click', e => {
     navigator.clipboard?.writeText(document.getElementById('pub').textContent);

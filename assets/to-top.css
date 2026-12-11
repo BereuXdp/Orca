@@ -1,0 +1,15 @@
+/* Botão "voltar ao topo" */
+.to-top{position:fixed;right:24px;bottom:24px;z-index:120;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:#151515;color:#fff;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.18);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .2s ease,transform .2s ease,background .15s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.to-top:hover{background:#E85002}
+.to-top:active{transform:scale(.94)}
+.to-top:focus-visible{outline:3px solid #E85002;outline-offset:3px}
+/* No celular do sistema, fica acima da barra de abas */
+@media (max-width:900px){
+  .to-top{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px}
+  body:has(.tabbar) .to-top{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  body.nav-open .to-top{opacity:0;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none}}
+@media print{.to-top{display:none!important}}
